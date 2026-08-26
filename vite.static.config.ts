@@ -9,7 +9,7 @@ export default defineConfig({
     outDir: 'pages-dist',
     emptyOutDir: true,
     rollupOptions: {
-      input: resolve(process.cwd(), 'static-index.html'),
+      input: resolve(process.cwd(), 'index.html'),
     },
   },
 });
