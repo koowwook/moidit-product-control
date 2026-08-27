@@ -19,6 +19,19 @@ type Feature = {
   excluded: string[];
   doc: string;
   url?: string;
+  spec?: OperatingSpec;
+};
+
+type OperatingSpec = {
+  title: string;
+  purpose: string;
+  entryPoints: string[];
+  questions: { question: string; answer: string; condition: string; usedFor: string }[];
+  reuse: { feature: string; rule: string }[];
+  optional: string[];
+  notAsked: string[];
+  skipped: string[];
+  updates: string[];
 };
 
 type DecisionMap = {
@@ -55,6 +68,28 @@ const features: Feature[] = [
     summary: '가구원·생애주기·맞벌이 여부를 여러 기능이 함께 쓰는 공통 정보', status: 'handoff', product: '결정·델타 명세 확정', scope: '가계뷰 선행', owners: ['대표', '아내', '보라', '개발자'], next: '마이그레이션 번호 확정 후 함께 반영', updated: '08.21',
     decisions: ['가계뷰·통계청 비교·카테고리 온보딩이 같은 프로필을 사용', '사용자가 직접 입력한 값만 사용하며 앱이 추정하지 않음', '커뮤니티를 쓰지 않아도 가계부·자산·통계는 정상 이용'],
     excluded: ['지역 정보', '연속 기록 정보', '소득으로 사용자 순위 매기기'], doc: '15_공통생활프로필/00_공통생활프로필_델타명세_v1_260821.md',
+    spec: {
+      title: '공통 생활 프로필 — 실제 동작 명세',
+      purpose: '가입 때 생활정보를 한꺼번에 받지 않습니다. 사용자가 개인화 기능을 처음 쓰려 할 때 한 번만 묻고, 그 답을 세 기능이 같은 기준으로 재사용합니다.',
+      entryPoints: ['통계청 비교의 “나와 비슷한 가구와 비교하기”', '카테고리 설정의 “내 생활에 맞는 카테고리 추천받기”', '커뮤니티의 또래 보기·또래 배지·우리끼리 기능'],
+      questions: [
+        { question: '연령대가 어떻게 되나요?', answer: '14~39세 · 40대 · 50대 · 60세 이상', condition: '항상', usedFor: '통계청 비교 그룹축 · 카테고리 오판 방지' },
+        { question: '현재 어떤 형태로 생활하나요?', answer: '1인 · 부부·파트너 · 부모·자녀 가구 · 그 외', condition: '항상', usedFor: '카테고리 프리셋 · 커뮤니티 또래·생활 라벨' },
+        { question: '함께 생활하는 사람은 몇 명인가요?', answer: '1 · 2 · 3 · 4 · 5인 이상', condition: '1인 가구면 1명으로 고정·질문 숨김', usedFor: '통계청 비교 그룹축 · 또래 그룹' },
+        { question: '가구의 소득 활동 형태는 무엇인가요?', answer: '외벌이 · 맞벌이 · 해당 없음 · 답하지 않기', condition: '부부·가족일 때만', usedFor: '카테고리 보정 · 커뮤니티 생활 라벨' },
+        { question: '자녀가 있다면 나이대는 어떻게 되나요?', answer: '미취학 · 초등 · 중고등 · 성인 (복수 선택)', condition: '부모·자녀 가구일 때만', usedFor: '카테고리 프리셋 · 커뮤니티 또래 교집합' },
+        { question: '이 가계부에는 누구의 지출이 기록되나요?', answer: '우리 집 전체 · 나만 · 일부 구성원', condition: '항상', usedFor: '통계청 비교 문구·배지 게이트' },
+      ],
+      reuse: [
+        { feature: '통계청 비교', rule: '저장 직후 지출·자산 비교 잠금이 풀립니다. 소득 비교는 해당 카드를 처음 열 때만 “가구 전체 수입 기록 여부”와 “실수령액 여부”를 추가로 확인합니다.' },
+        { feature: '카테고리 추천', rule: '같은 답으로 최초 추천 세트를 만듭니다. 사용자가 이미 고친 카테고리를 자동으로 초기화하지 않고, 새 기준 추천을 다시 볼지만 제안합니다.' },
+        { feature: '커뮤니티 또래', rule: '값을 다시 묻지 않고 저장된 정보를 확인·수정만 합니다. 또래와 생활 라벨(예: 맞벌이 · 3인 가구 · 자녀양육기)은 이 기준을 쓰고, 연령대는 자동 공개하지 않습니다. 글별 추가 공개는 작성 때 따로 고릅니다.' },
+      ],
+      optional: ['생활 특징은 모두 선택·복수 선택·건너뛰기가 가능합니다: 반려동물 · 자동차 이용 · 자영업·프리랜서 · 재테크 관심 · 기부·종교 지출 · 은퇴 생활.', '가입 때 받은 생년월일은 만 14세 확인에만 쓰고 즉시 폐기합니다. 여기서 연령대를 자동으로 만들지 않고 사용자가 직접 고릅니다.'],
+      notAsked: ['정확한 나이와 생년월일 원문', '정확한 소득·자산, 소득 구간', '커뮤니티 공개 의사 — 생활 프로필 저장과 공개 동의는 별개'],
+      skipped: ['설정을 닫아도 일반 가계부·자산·커뮤니티 열람은 그대로 가능합니다.', '개인화 통계·맞춤 카테고리·또래 기능만 잠깁니다. 통계 화면에는 가짜 숫자를 흐리게 보여주지 않습니다.', '셋 중 하나에서 완료하면 나머지 두 기능은 다시 묻지 않고 같은 프로필을 통과시킵니다.'],
+      updates: ['통계청 비교: 다음 조회부터 새 기준을 바로 적용', '카테고리: 기존에 사용자가 편집한 분류는 유지', '커뮤니티: 현재 또래 그룹·카드 라벨만 갱신하고, 과거 발행 글의 라벨 스냅샷은 유지'],
+    },
   },
   {
     id: 'household', icon: '👥', area: '시작·공통', title: '공동가계부·구성원',
@@ -437,7 +472,7 @@ export default function Home() {
                   <div className="feature-head"><span className="feature-icon">{feature.icon}</span><span className={`stage ${feature.status}`}>{statusMeta[feature.status].short}</span></div>
                   <small>{feature.scope}</small><h4>{feature.title}</h4><p>{feature.summary}</p>
                   <dl><div><dt>결정</dt><dd>{feature.product}</dd></div><div><dt>다음</dt><dd>{feature.next}</dd></div></dl>
-                  <div className="card-foot"><span>{feature.owners.join(' · ')}</span><strong>상세 보기 →</strong></div>
+                  <div className="card-foot"><span>{feature.spec ? '운영 명세 포함' : feature.owners.join(' · ')}</span><strong>상세 보기 →</strong></div>
                 </button>)}
               </div>
             </section>;
@@ -464,6 +499,14 @@ export default function Home() {
           <div className="modal-top"><span className="modal-icon">{selected.icon}</span><div><small>{selected.area} · {selected.scope}</small><h2 id="detail-title">{selected.title}</h2></div><span className={`stage ${selected.status}`}>{statusMeta[selected.status].short}</span></div>
           <p className="modal-summary">{selected.summary}</p>
           <div className="why-box"><span>왜 이 결정을 하나요?</span><p>{areaBackground[selected.area]}</p>{mapForFeature(selected) && <button onClick={() => { setSelected(null); setSelectedMap(mapForFeature(selected)!); }}>관련 결정 지도 보기 →</button>}</div>
+          {selected.spec && <section className="operation-spec" aria-label={`${selected.title} 운영 명세`}>
+            <div className="spec-intro"><span>FUNCTION BRIEF</span><h3>{selected.spec.title}</h3><p>{selected.spec.purpose}</p></div>
+            <div className="spec-flow"><div className="spec-flow-label">처음 열리는 곳</div>{selected.spec.entryPoints.map((item, index) => <div className="flow-step" key={item}><b>0{index + 1}</b><span>{item}</span></div>)}<div className="flow-result"><b>✓</b><span>셋 중 한 곳에서 완료하면<br/>같은 프로필을 세 기능이 재사용</span></div></div>
+            <div className="spec-block"><h3>질문지와 조건</h3><div className="question-table"><div className="question-head"><span>사용자에게 묻는 말</span><span>선택지</span><span>언제 묻나</span><span>어디에 쓰나</span></div>{selected.spec.questions.map((item) => <div className="question-row" key={item.question}><strong>{item.question}</strong><span>{item.answer}</span><span>{item.condition}</span><span>{item.usedFor}</span></div>)}</div></div>
+            <div className="spec-block"><h3>세 기능은 같은 답을 이렇게 씁니다</h3><div className="reuse-grid">{selected.spec.reuse.map((item) => <article key={item.feature}><strong>{item.feature}</strong><p>{item.rule}</p></article>)}</div></div>
+            <div className="spec-columns"><div><h3>선택으로 묻는 것</h3><ul>{selected.spec.optional.map((item) => <li key={item}>{item}</li>)}</ul></div><div className="not-asked"><h3>묻지 않는 것</h3><ul>{selected.spec.notAsked.map((item) => <li key={item}>{item}</li>)}</ul></div></div>
+            <div className="spec-columns"><div className="skip-box"><h3>건너뛰어도 되는 범위</h3><ul>{selected.spec.skipped.map((item) => <li key={item}>{item}</li>)}</ul></div><div className="update-box"><h3>나중에 수정하면</h3><ul>{selected.spec.updates.map((item) => <li key={item}>{item}</li>)}</ul></div></div>
+          </section>}
           <div className="status-strip"><div><span>제품 결정</span><strong>{selected.product}</strong></div><div><span>개발 단계</span><strong>{statusMeta[selected.status].label}</strong></div><div><span>최근 확인</span><strong>2026.{selected.updated}</strong></div></div>
           <div className="modal-columns">
             <div><h3>✅ 확정된 결정</h3><ul>{selected.decisions.map((item) => <li key={item}>{item}</li>)}</ul></div>
