@@ -21,6 +21,19 @@ type Feature = {
   url?: string;
 };
 
+type DecisionMap = {
+  id: string;
+  icon: string;
+  title: string;
+  short: string;
+  areas: string[];
+  why: string;
+  decisions: string[];
+  impacts: string[];
+  open: string;
+  source: string;
+};
+
 const statusMeta: Record<StatusKey, { label: string; short: string; order: number }> = {
   ready: { label: '베타 준비', short: '준비 완료', order: 6 },
   qa: { label: '검수 중', short: '검수 중', order: 5 },
@@ -277,12 +290,73 @@ const decisions = [
   { level: '게이트', title: '법무·운영 환경 회신', body: '가계뷰 자산·수입 카드, 서버 미저장 검증, 테스트 DB와 운영 환경 확인이 착수 조건입니다.', action: '결정이 아니라 외부 회신이 필요한 항목으로 별도 추적합니다.' },
 ];
 
+const decisionMaps: DecisionMap[] = [
+  {
+    id: 'community', icon: '🏘️', title: '가계뷰·공동가계부', short: '개인 가계부를 안전하게 나누는 규칙', areas: ['커뮤니티', '시작·공통', '통계·리포트'],
+    why: '모이딧의 커뮤니티는 일상을 소비하는 피드가 아니라, 비슷한 생활 조건의 사람들이 결산과 방법을 나누는 공간입니다. 그래서 “무엇을 공개할지”와 “공동 가계부를 누가 동의하는지”가 화면보다 먼저 결정돼야 합니다.',
+    decisions: ['가계뷰는 8단계 사용자 여정과 9개 화면으로 설계하고, 결산·시행착오·방법을 중심으로 운영', '가계on(현재 상태 공개)과 게시글은 별개로 두며, 공개 범위는 사용자가 매번 확인', '공동 가계부는 구성원별 1회 동의가 필요하고, 한 명이 철회하면 공동 공개는 즉시 중단', '글 발행 전 공개 미리보기는 필수이며, 선택하지 않은 숫자는 자동으로 넣지 않음'],
+    impacts: ['통계·내보내기·공동가계부가 같은 공개 규칙을 사용', '운영자는 민감 금융정보나 AI 채팅 원문을 임의로 볼 수 없음', '댓글·차단·신고 정책과 법무 검토가 개발 착수 조건'],
+    open: '가계뷰 자산·수입 카드의 법무 확인과 깨끗한 테스트 DB 검증이 남아 있습니다.', source: '가계뷰 화면·정책 검수 지도 v2.4 · 가계뷰 최종규칙 v2.2.1',
+  },
+  {
+    id: 'assets', icon: '💰', title: '자산 구조·목적통장', short: '실사용자 데이터를 지키며 자산 입력을 정리', areas: ['자산', '가계부'],
+    why: '자산은 통장·카드·투자·연금처럼 성격이 달라 한 화면과 한 입력 방식으로 묶으면 오류가 생깁니다. 기존 사용자의 데이터를 지키면서도 처음 쓰는 사람이 헷갈리지 않게 만드는 것이 핵심입니다.',
+    decisions: ['자산 종류는 10종을 성격별로 묶고, 입출금과 현금은 화면에서 하나로 보이되 내부 유형은 유지', '기존 사용자 보호를 위해 데이터 스냅샷 초기화는 하지 않음', '목적통장은 기존 asset_goals를 재사용하고 통장당 활성 목표는 1개', '자산별 입력폼을 나누고, 수정할 때 관계없는 필드가 지워지지 않게 함'],
+    impacts: ['목적통장·저축 목표·자산 통계가 같은 잔액 규칙을 공유', '외화 환산은 환율 API와 운영 DB 준비가 필요', '부채 입력과 원금·이자 상환 계산은 이번 범위에서 제외'],
+    open: '카드 3종 폼, 목표 포함액 0원 문제, 환율 운영 환경 회신을 확인해야 합니다.', source: '자산개편 통합전달 260825 · 자산개편 v4',
+  },
+  {
+    id: 'ai', icon: '🤖', title: 'AI 머니코치', short: '답변 품질과 개인정보 보호를 함께 설계', areas: ['AI 머니코치'],
+    why: 'AI가 답변을 잘하는 것만으로는 충분하지 않습니다. 가계부에서 필요한 정보만 가져오고, 모이딧 안에서 바로 행동할 수 있게 연결하며, 위험한 금융 조언은 막아야 합니다.',
+    decisions: ['일상 질문은 빠른 답변, 복잡한 분석은 심층 답변으로 분기', '질문 의도·톤·데이터·행동 버튼을 구조화하고 모호한 질문은 안전하게 폴백', '이체·입금 개인명과 알림 원문은 서버에 저장하지 않고, AI 전달 전 제거', 'AI 답변의 👍·👎는 품질 신호로 쓰고 원문은 동의한 경우에만 90일 보관'],
+    impacts: ['AI 버튼은 실제 앱 기능으로 이동해야 함', '운영자는 AI 채팅 원문을 임의로 열람할 수 없음', '금융상품 개인 맞춤 추천과 수익 보장은 제공하지 않음'],
+    open: 'v3.2 인텐트 적용 회신과 대표 질문 회귀 테스트가 남아 있습니다.', source: 'AI채팅 개발전달 260825 · intents v3.2 · AI답변 정책 정본',
+  },
+  {
+    id: 'classification', icon: '✨', title: '자동분류·품질 관제', short: '애매하면 멈추고, 고친 결과는 안전하게 학습', areas: ['자동분류', '가계부'],
+    why: '자동분류는 편리하지만 틀린 결과를 조용히 확정하면 가계부 전체를 믿기 어려워집니다. 정확도를 높이는 것보다 “모를 때 멈추는 구조”와 교정 과정의 안전성이 먼저입니다.',
+    decisions: ['확실한 거래만 자동 확정하고 애매하면 미확인으로 남김', '가맹점→별칭→업종어→AI 순으로 안전하게 판단', '사용자 수정은 개인 규칙과 공통 후보를 분리하고, 공통 적용 전 검수', '운영자는 성공률뿐 아니라 미확인 전환·입력 경로별 실패를 함께 확인'],
+    impacts: ['미확인 거래 화면과 별칭 관리가 분류 엔진에 직접 연결', '한 사용자의 수정이 즉시 전체 사용자에게 적용되지 않음', '민감 거래 원문은 운영 관제 화면에도 노출하지 않음'],
+    open: 'GitLab 마무리 이슈 반영과 별칭·PG 적재 회귀 테스트 회신이 필요합니다.', source: '자동분류 v2 개발정본 · 자동분류 검수대시보드 v2',
+  },
+  {
+    id: 'business', icon: '💳', title: '요금제·결제·8주 프로그램', short: 'AI 횟수가 아닌 결과로 유료 가치를 설명', areas: ['사업·운영'],
+    why: '가격표보다 먼저 “사용자가 결제 후 어떤 변화를 얻는가”를 정해야 합니다. AI 채팅 횟수만 늘리는 방식은 차별화가 약하다는 판단이 이미 내려졌습니다.',
+    decisions: ['최신 관제탑 기준은 Free·Basic·Pro 3단이며 Pro Max는 폐기', '8주 코치 프로그램은 월 애드온이 아니라 19,900원 단품', 'AI 채팅 횟수만으로 상위 요금제를 판매하지 않음', '결제·환불·약관은 요금제가 확정된 뒤 한 번에 동기화'],
+    impacts: ['월간 리포트·가계뷰 결산 열람권 등 결과물과 유료 혜택을 연결해야 함', '스토어 환불과 서버 권한이 일치해야 함', '예전 Pro Max·월 10,000원 코치팩 문서는 폐기 처리 대상'],
+    open: 'Basic 대비 Pro의 결과 중심 혜택과, 일부 문서의 2단/3단 충돌을 대표가 확정해야 합니다.', source: '수익구조 정본 · 요금제 개편 결정 2026-07-10 · 약관 5종',
+  },
+  {
+    id: 'beta', icon: '🎛️', title: '베타·운영자 관제', short: '100명 베타를 운영 가능한 품질 루프로 만들기', areas: ['챌린지', '사업·운영', '시작·공통'],
+    why: '베타의 목적은 단순 배포가 아니라 실제 사용에서 깨지는 지점과 품질을 확인하는 것입니다. 그래서 참가자 구성, 합격선, 운영자 화면, 피드백 수집을 하나의 루프로 봅니다.',
+    decisions: ['9월 베타는 100명·팬/일반 반반·안드로이드 70/iOS 30의 2층 구조', '합격선은 크래시 99%·핵심 완료 80%·7일 재방문 25%', '운영자는 AI·분류·만족도 3대 품질 루프를 보되 민감정보는 보지 못함', '챌린지는 베타에서 숨기고 2종만 제한 테스트하며 참가비 상금 방식은 영구 금지'],
+    impacts: ['👍·👎, 문의·의견, 분류 실패, 코호트 태그가 베타 성적표로 모임', '보라의 이용규칙·신고 문구가 커뮤니티 화면과 일치해야 함', '서버 미저장 구현 검증은 법무 절차의 선행 조건'],
+    open: '운영자 P0 회신 5건, 서버 미저장 구현 회신, 도움방 OFF의 화면 파급을 추적해야 합니다.', source: '베타 운영계획 v1.1 · 운영자페이지 구현명세 v2.0',
+  },
+];
+
+const areaBackground: Record<string, string> = {
+  '시작·공통': '사용자가 처음부터 안전하게 시작하고, 여러 기능이 같은 기본 정보를 쓰도록 정리하는 영역입니다.',
+  '홈': '매일 반복해서 보는 첫 화면에서 사용자가 지금 할 일을 놓치지 않게 만드는 영역입니다.',
+  '가계부': '기록의 정확성과 입력 부담을 함께 낮춰, 다른 분석 기능이 믿을 수 있는 데이터를 만드는 영역입니다.',
+  '자동분류': '편리함보다 잘못 확정하지 않는 원칙을 우선해, 사용자의 수정이 안전하게 반영되도록 하는 영역입니다.',
+  '통계·리포트': '숫자를 보여주는 데서 끝나지 않고 변화와 다음 행동까지 연결하는 영역입니다.',
+  '자산': '서로 성격이 다른 자산을 구분하면서도 기존 사용자 데이터를 지키는 영역입니다.',
+  'AI 머니코치': '개인정보를 최소로 사용하고 실제 앱 행동으로 이어지는 답변을 만드는 영역입니다.',
+  '커뮤니티': '공개 범위를 사용자가 통제하면서 비슷한 생활의 시행착오를 나누는 영역입니다.',
+  '챌린지': '경쟁보다 작은 행동 변화를 시험하고, 베타에서 효용을 검증하는 영역입니다.',
+  '사업·운영': '사용자에게 약속하는 가치와 베타 운영의 기준을 하나로 맞추는 영역입니다.',
+};
+
+const mapForFeature = (feature: Feature) => decisionMaps.find((map) => map.areas.includes(feature.area));
+
 export default function Home() {
   const [role, setRole] = useState('전체');
   const [area, setArea] = useState('전체');
   const [status, setStatus] = useState<StatusKey | 'all'>('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Feature | null>(null);
+  const [selectedMap, setSelectedMap] = useState<DecisionMap | null>(null);
 
   const counts = useMemo(() => {
     const map = { ready: 0, qa: 0, dev: 0, handoff: 0, design: 0, decision: 0 } as Record<StatusKey, number>;
@@ -306,7 +380,7 @@ export default function Home() {
         <a className="brand" href="#top" aria-label="모이딧 제품 관제실 맨 위로">
           <span className="brand-mark">M</span><span><strong>모이딧</strong><small>제품 관제실</small></span>
         </a>
-        <nav className="desktop-nav"><a href="#now">지금 볼 것</a><a href="#map">기능 지도</a><a href="#rules">보는 법</a></nav>
+        <nav className="desktop-nav"><a href="#now">지금 볼 것</a><a href="#decisions">결정 지도</a><a href="#map">기능 지도</a><a href="#rules">보는 법</a></nav>
         <span className="updated">2026.08.26 기준</span>
       </header>
 
@@ -334,8 +408,17 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="decision-map-section" id="decisions">
+        <div className="section-heading"><div><span className="section-kicker">DECISION MAPS</span><h2>먼저 이해할 6개의 큰 결정</h2></div><p>원문을 읽기 전에, 왜·무엇을·어디까지 정했는지 확인하세요.</p></div>
+        <div className="decision-map-grid">
+          {decisionMaps.map((item) => <button className="decision-map-card" key={item.id} onClick={() => setSelectedMap(item)}>
+            <span className="map-icon">{item.icon}</span><div><small>결정 지도</small><h3>{item.title}</h3><p>{item.short}</p></div><strong>핵심 보기 →</strong>
+          </button>)}
+        </div>
+      </section>
+
       <section className="map-section" id="map">
-        <div className="section-heading"><div><span className="section-kicker">PRODUCT MAP</span><h2>전체 기능 지도</h2></div><p>카드를 누르면 확정 결정·하지 않는 것·다음 할 일이 열립니다.</p></div>
+        <div className="section-heading"><div><span className="section-kicker">PRODUCT MAP</span><h2>전체 기능 지도</h2></div><p>카드를 누르면 배경·확정 결정·제외 범위·다음 할 일이 열립니다.</p></div>
 
         <div className="filter-panel">
           <label className="search-field"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="AI 채팅, 자동분류, 요금제처럼 검색" aria-label="기능 검색" />{query && <button onClick={() => setQuery('')} aria-label="검색어 지우기">×</button>}</label>
@@ -380,13 +463,25 @@ export default function Home() {
           <button className="modal-close" onClick={() => setSelected(null)} aria-label="닫기">×</button>
           <div className="modal-top"><span className="modal-icon">{selected.icon}</span><div><small>{selected.area} · {selected.scope}</small><h2 id="detail-title">{selected.title}</h2></div><span className={`stage ${selected.status}`}>{statusMeta[selected.status].short}</span></div>
           <p className="modal-summary">{selected.summary}</p>
+          <div className="why-box"><span>왜 이 결정을 하나요?</span><p>{areaBackground[selected.area]}</p>{mapForFeature(selected) && <button onClick={() => { setSelected(null); setSelectedMap(mapForFeature(selected)!); }}>관련 결정 지도 보기 →</button>}</div>
           <div className="status-strip"><div><span>제품 결정</span><strong>{selected.product}</strong></div><div><span>개발 단계</span><strong>{statusMeta[selected.status].label}</strong></div><div><span>최근 확인</span><strong>2026.{selected.updated}</strong></div></div>
           <div className="modal-columns">
             <div><h3>✅ 확정된 결정</h3><ul>{selected.decisions.map((item) => <li key={item}>{item}</li>)}</ul></div>
             <div className="excluded"><h3>🚫 하지 않는 것</h3>{selected.excluded.length ? <ul>{selected.excluded.map((item) => <li key={item}>{item}</li>)}</ul> : <p>별도로 폐기된 항목이 없습니다.</p>}</div>
           </div>
           <div className="next-box"><span>다음 행동</span><strong>{selected.next}</strong><small>담당 · {selected.owners.join(' · ')}</small></div>
-          <div className="doc-box"><span>연결 문서</span><code>{selected.doc}</code>{selected.url && <a href={selected.url} target="_blank" rel="noreferrer">웹 문서 열기 ↗</a>}</div>
+          <div className="doc-box"><span>원문 위치</span><code>{selected.doc}</code>{selected.url && <a href={selected.url} target="_blank" rel="noreferrer">웹 문서 열기 ↗</a>}<small>정확한 문구·세부 명세를 확인할 때만 원문을 봅니다.</small></div>
+        </section>
+      </div>}
+
+      {selectedMap && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.currentTarget === event.target) setSelectedMap(null); }}>
+        <section className="detail-modal decision-map-modal" role="dialog" aria-modal="true" aria-labelledby="map-title">
+          <button className="modal-close" onClick={() => setSelectedMap(null)} aria-label="닫기">×</button>
+          <div className="modal-top"><span className="modal-icon">{selectedMap.icon}</span><div><small>결정 지도 · {selectedMap.areas.join(' · ')}</small><h2 id="map-title">{selectedMap.title}</h2></div><span className="stage design">큰 방향 확정</span></div>
+          <div className="map-why"><span>왜 이 결정을 하나요?</span><p>{selectedMap.why}</p></div>
+          <div className="map-detail-grid"><div><h3>✅ 확정된 큰 결정</h3><ul>{selectedMap.decisions.map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3>↔ 이 결정이 바꾸는 것</h3><ul>{selectedMap.impacts.map((item) => <li key={item}>{item}</li>)}</ul></div></div>
+          <div className="next-box"><span>아직 남은 것</span><strong>{selectedMap.open}</strong></div>
+          <div className="doc-box"><span>근거 원문</span><code>{selectedMap.source}</code><small>이 지도는 새 참여자를 위한 요약이며, 세부 규칙은 원문이 기준입니다.</small></div>
         </section>
       </div>}
     </main>
