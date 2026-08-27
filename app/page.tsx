@@ -19,6 +19,7 @@ type Feature = {
   excluded: string[];
   doc: string;
   url?: string;
+  webLabel?: string;
   spec?: OperatingSpec;
 };
 
@@ -167,19 +168,19 @@ const features: Feature[] = [
     id: 'auto-classification', icon: '✨', area: '자동분류', title: '거래 자동분류',
     summary: '거래 문구·가맹점·업종어를 읽어 가장 알맞은 카테고리를 추천', status: 'dev', product: 'v2 결정 계약 확정', scope: '9월 베타', owners: ['대표', '개발자', 'AI'], next: 'GitLab 마무리 이슈 반영 및 회귀 결과 회신', updated: '08.26',
     decisions: ['정확히 아는 거래만 자동 확정하고 애매하면 미확인', '가맹점→별칭→업종어→AI 순으로 안전하게 판정', '공통명사는 오분류 위험을 검수한 승인본만 사용'],
-    excluded: ['키워드 하나만 보고 무조건 분류', '사용자별 민감 원문 서버 보관'], doc: '자동분류 v2 개발정본 · GitLab이슈 자동분류마무리 260826',
+    excluded: ['키워드 하나만 보고 무조건 분류', '사용자별 민감 원문 서버 보관'], doc: '자동분류 v2 개발정본 · GitLab이슈 자동분류마무리 260826', url: 'https://koowwook.github.io/moidit-product-control/briefs/classification.html', webLabel: '자동분류 지도 열기 ↗',
   },
   {
     id: 'classification-learning', icon: '🧠', area: '자동분류', title: '수정 학습·별칭',
     summary: '사용자가 고친 결과와 지점·브랜드 별칭을 다음 분류에 안전하게 활용', status: 'dev', product: '3상태 별칭 규칙 확정', scope: '9월 베타', owners: ['대표', '개발자', 'AI'], next: '별칭·PG 적재 및 사용자 링크 회귀 테스트', updated: '08.26',
     decisions: ['브랜드·지점·결제대행 문구를 구분', '사용자 수정은 개인 규칙과 공통 후보를 분리', '공통 승격 전 검수 단계를 둠'],
-    excluded: ['한 사용자의 수정이 즉시 전체 사용자에게 적용'], doc: '자동분류 커버리지회복 v2 · 별칭 지점3상태 교정본',
+    excluded: ['한 사용자의 수정이 즉시 전체 사용자에게 적용'], doc: '자동분류 커버리지회복 v2 · 별칭 지점3상태 교정본', url: 'https://koowwook.github.io/moidit-product-control/briefs/classification.html', webLabel: '자동분류 지도 열기 ↗',
   },
   {
     id: 'classification-admin', icon: '🔬', area: '자동분류', title: '분류 품질 관제',
     summary: '자동분류 성공률과 오분류를 운영자가 확인하고 안전하게 교정', status: 'handoff', product: '관리자 요건 확정', scope: '베타 운영', owners: ['대표', '개발자'], next: '검수 대시보드·회신 항목 구현 확인', updated: '08.26',
     decisions: ['정확도뿐 아니라 미확인 전환과 입력 경로별 실패를 봄', '교정 전후를 회귀 테스트로 비교', '운영자도 개인정보 원문은 볼 수 없음'],
-    excluded: ['민감 거래 원문 임의 열람'], doc: '자동분류 검수대시보드 v2 · 관리자관제 요건',
+    excluded: ['민감 거래 원문 임의 열람'], doc: '자동분류 검수대시보드 v2 · 관리자관제 요건', url: 'https://koowwook.github.io/moidit-product-control/briefs/classification.html', webLabel: '자동분류 지도 열기 ↗',
   },
   {
     id: 'stats', icon: '📊', area: '통계·리포트', title: '지출·수입·저축 통계',
@@ -209,109 +210,109 @@ const features: Feature[] = [
     id: 'asset-hub', icon: '💰', area: '자산', title: '자산 허브·현황',
     summary: '흩어진 자산을 종류별로 모으고 전체 규모와 목표를 보는 중심 화면', status: 'dev', product: 'v4 이후 추가 수정', scope: '9월 베타', owners: ['대표', '아내', '개발자'], next: '260825 통합전달 화면과 실제 구현 대조', updated: '08.25',
     decisions: ['자산 종류는 10종을 성격별로 묶음', '입출금과 현금은 화면에서 하나로 통합하되 내부 유형 유지', '실사용자 보호를 위해 데이터 스냅샷 초기화하지 않음'],
-    excluded: ['부채 입력·원금/이자 상환 계산', '기존 사용자 데이터 초기화'], doc: '12_자산개편/자산화면_통합전달_260825.html',
+    excluded: ['부채 입력·원금/이자 상환 계산', '기존 사용자 데이터 초기화'], doc: '12_자산개편/자산화면_통합전달_260825.html', url: 'https://koowwook.github.io/moidit-product-control/briefs/assets.html', webLabel: '자산 개편 지도 열기 ↗',
   },
   {
     id: 'asset-entry', icon: '🏷️', area: '자산', title: '자산 종류별 등록·수정',
     summary: '입출금·카드·투자·연금 등 자산 성격에 맞는 입력 폼', status: 'qa', product: '보정지시 전달', scope: '9월 베타', owners: ['대표', '아내', '개발자'], next: '카드 3종 폼 분기와 수정 시 필드 보존 확인', updated: '08.25',
     decisions: ['자산 종류별 필요한 필드만 노출', '계좌 수정 시 관계없는 필드가 삭제되지 않아야 함', '금액 나중에를 언제든 해제 가능'],
-    excluded: ['모든 자산에 같은 입력폼 사용'], doc: '자산개편 보정지시 v1 · 자산 수정요청 260823',
+    excluded: ['모든 자산에 같은 입력폼 사용'], doc: '자산개편 보정지시 v1 · 자산 수정요청 260823', url: 'https://koowwook.github.io/moidit-product-control/briefs/assets.html', webLabel: '자산 개편 지도 열기 ↗',
   },
   {
     id: 'asset-goal', icon: '🎯', area: '자산', title: '저축·자산 목표',
     summary: '통장 잔액과 목표를 연결해 목적별 진행률을 보여주는 기능', status: 'dev', product: 'v4 규칙 확정', scope: '9월 베타', owners: ['대표', '개발자'], next: '목표 포함액 0원 문제 수정 확인', updated: '08.25',
     decisions: ['기존 asset_goals를 재사용', '통장당 활성 목표 1개', '현재 잔액을 목표에 얼마나 포함할지 사용자가 조정'],
-    excluded: ['같은 통장에 활성 목표 여러 개'], doc: '자산개편 v4 · GitLab이슈 자산개편 260825',
+    excluded: ['같은 통장에 활성 목표 여러 개'], doc: '자산개편 v4 · GitLab이슈 자산개편 260825', url: 'https://koowwook.github.io/moidit-product-control/briefs/assets.html', webLabel: '자산 개편 지도 열기 ↗',
   },
   {
     id: 'asset-currency', icon: '🌍', area: '자산', title: '외화·환율·자산 통계',
     summary: '다른 통화의 자산을 원화 기준으로 비교하고 변화를 추적', status: 'decision', product: '운영 준비 확인 필요', scope: '정식 출시', owners: ['대표', '개발자'], next: '운영 DB 환율 API 키·갱신 주기 확인', updated: '08.18',
     decisions: ['자산에는 통화 속성을 둠', '원화 환산값과 원통화 값을 구분', '환율 실패 시 마지막 정상값과 기준시각 표시'],
-    excluded: ['실시간 투자 매매', '금융상품 맞춤 추천'], doc: '자산개편 v4 개발자 회신 3건',
+    excluded: ['실시간 투자 매매', '금융상품 맞춤 추천'], doc: '자산개편 v4 개발자 회신 3건', url: 'https://koowwook.github.io/moidit-product-control/briefs/assets.html', webLabel: '자산 개편 지도 열기 ↗',
   },
   {
     id: 'ai-chat', icon: '🤖', area: 'AI 머니코치', title: 'AI 채팅',
     summary: '가계부 데이터를 이해하고 질문에 답하며 다음 행동까지 안내하는 돈 코치', status: 'handoff', product: 'v3.2 추가 전달', scope: '9월 베타', owners: ['대표', 'AI', '개발자'], next: 'v3.2 인텐트 적용 회신과 회귀 테스트', updated: '08.25',
     decisions: ['일상 질문은 빠른 답변, 복잡한 분석은 심층 답변으로 분기', '개인 이름을 제거한 뒤 필요한 금융 맥락만 전달', '답변의 버튼은 앱 안의 실제 기능으로 이동'],
-    excluded: ['금융상품 개인 맞춤 추천', '운영자의 채팅 원문 임의 열람'], doc: 'AI채팅_개발전달_260825/00_먼저읽기.md',
+    excluded: ['금융상품 개인 맞춤 추천', '운영자의 채팅 원문 임의 열람'], doc: 'AI채팅_개발전달_260825/00_먼저읽기.md', url: 'https://koowwook.github.io/moidit-product-control/briefs/ai-coach.html', webLabel: 'AI 머니코치 지도 열기 ↗',
   },
   {
     id: 'ai-intent', icon: '🧭', area: 'AI 머니코치', title: '질문 의도·답변 분기',
     summary: '사용자 질문을 유형별로 구분해 알맞은 데이터와 답변 방식을 고르는 엔진', status: 'handoff', product: '인텐트 v3.2 확정', scope: '9월 베타', owners: ['대표', 'AI', '개발자'], next: '대표 질문 회귀팩 전수 실행', updated: '08.25',
     decisions: ['인텐트·톤·태그·행동 버튼을 구조화', '모호하면 안전한 일반 답변으로 폴백', '고위험 질문은 별도 안전 분기'],
-    excluded: ['모든 질문을 하나의 프롬프트로 처리'], doc: 'intents_v3_2.json · 변경로그 v3_1_to_v3_2',
+    excluded: ['모든 질문을 하나의 프롬프트로 처리'], doc: 'intents_v3_2.json · 변경로그 v3_1_to_v3_2', url: 'https://koowwook.github.io/moidit-product-control/briefs/ai-coach.html', webLabel: 'AI 머니코치 지도 열기 ↗',
   },
   {
     id: 'ai-context', icon: '🔗', area: 'AI 머니코치', title: '데이터 연결·인사이트',
     summary: '질문에 필요한 가계부·목표·자산 맥락만 선별해 AI 답변에 연결', status: 'dev', product: 'T1~T3 설계 전달', scope: '9월 베타', owners: ['대표', 'AI', '개발자'], next: '플래그→데이터 주입→인사이트 엔진 연결 확인', updated: '08.25',
     decisions: ['질문과 무관한 데이터는 보내지 않음', '날짜 기준과 집계 결과를 답변에 함께 제공', '서버 미저장 대상은 제거 후 전달'],
-    excluded: ['알림 원문과 개인명을 OpenAI로 전송'], doc: 'AI채팅 개발전달 260718 · 컨텍스트주입 수정',
+    excluded: ['알림 원문과 개인명을 OpenAI로 전송'], doc: 'AI채팅 개발전달 260718 · 컨텍스트주입 수정', url: 'https://koowwook.github.io/moidit-product-control/briefs/ai-coach.html', webLabel: 'AI 머니코치 지도 열기 ↗',
   },
   {
     id: 'ai-safety', icon: '🛡️', area: 'AI 머니코치', title: '안전 답변·피드백',
     summary: '위험한 단정과 금융상품 권유를 막고 답변 품질 신호를 수집', status: 'design', product: '정책·피드백 장치 확정', scope: '9월 베타', owners: ['대표', 'AI', '법무', '개발자'], next: '👍·👎와 동의 원문 90일 파기 구현 확인', updated: '08.18',
     decisions: ['AI는 전문 재무 자문이 아님을 상황에 맞게 안내', '👎는 집계하고 동의한 경우에만 원문을 90일 보관', '자체 ML 학습은 학습한다고 정직하게 고지'],
-    excluded: ['안전 연락처를 사용자 답변에 노출', '수익 보장·종목 추천'], doc: 'AI답변 정책 정본 · 베타 계측 피드백장치',
+    excluded: ['안전 연락처를 사용자 답변에 노출', '수익 보장·종목 추천'], doc: 'AI답변 정책 정본 · 베타 계측 피드백장치', url: 'https://koowwook.github.io/moidit-product-control/briefs/ai-coach.html', webLabel: 'AI 머니코치 지도 열기 ↗',
   },
   {
     id: 'coach-program', icon: '🗓️', area: 'AI 머니코치', title: '8주 코치 프로그램',
     summary: '구독과 별도로 56일 동안 구체적 행동 변화를 돕는 단품 프로그램', status: 'decision', product: '가격만 확정', scope: '정식 출시', owners: ['대표', '아내', 'AI'], next: '결과 중심 프로그램 내용·환불·노출 방식 결정', updated: '08.18',
     decisions: ['월 구독 애드온을 폐기하고 8주 단품으로 전환', '가격은 19,900원으로 확정', '일반 구독과 권한·성과를 구분'],
-    excluded: ['월 10,000원 코치팩 애드온', '단순 AI 채팅 횟수 묶음'], doc: '수익구조 정본 · BM 정책',
+    excluded: ['월 10,000원 코치팩 애드온', '단순 AI 채팅 횟수 묶음'], doc: '수익구조 정본 · BM 정책', url: 'https://koowwook.github.io/moidit-product-control/briefs/pricing.html', webLabel: '상품·결제 지도 열기 ↗',
   },
   {
     id: 'household-view', icon: '🏘️', area: '커뮤니티', title: '가계뷰',
     summary: '비슷한 생활 조건의 이웃과 결산·시행착오·방법을 나누는 커뮤니티', status: 'design', product: 'v2.4 결정 완료', scope: '정식 출시', owners: ['대표', '아내', '보라', '개발자'], next: '깨끗한 테스트 DB에서 최종 패키지 실행', updated: '08.25',
     decisions: ['사용자 여정 8단계·화면 9개·인수 시나리오 80건', '모이딧 픽 5칸과 최근 4주 아카이브', '결산 열람은 공개 글 또는 유료 권한과 연결'],
-    excluded: ['AI 결산 코칭', '지역·연속기록 라벨', '사진 자동 모자이크'], doc: '가계뷰 화면·정책 검수 지도 v2.4', url: 'https://hubdesign-nine.vercel.app/screens/community-review-map.html',
+    excluded: ['AI 결산 코칭', '지역·연속기록 라벨', '사진 자동 모자이크'], doc: '가계뷰 화면·정책 검수 지도 v2.4', url: 'https://hubdesign-nine.vercel.app/screens/community-review-map.html', webLabel: '가계뷰 기획 지도 열기 ↗',
   },
   {
     id: 'household-on', icon: '⚡', area: '커뮤니티', title: '가계on·또래 카드',
     summary: '내 가계부 최신 상태를 이웃에게 카드로 공개하고 또래의 흐름을 보는 기능', status: 'design', product: '공개·잠김 규칙 확정', scope: '정식 출시', owners: ['대표', '아내', '보라', '개발자'], next: '공개 동의·잠김·휴면 시나리오 구현', updated: '08.25',
     decisions: ['가계on과 게시글은 완전히 별개', '요약은 누구나 보고 깊은 정보는 공개 조건에 따라 열림', '생활 라벨은 커뮤니티 공개 시 항상 표시'],
-    excluded: ['가계on을 끄면 기존 게시글도 내려가는 방식'], doc: '가계뷰 최종규칙 v2.2.1 · 인수 시나리오 B/C',
+    excluded: ['가계on을 끄면 기존 게시글도 내려가는 방식'], doc: '가계뷰 최종규칙 v2.2.1 · 인수 시나리오 B/C', url: 'https://hubdesign-nine.vercel.app/screens/community-review-map.html', webLabel: '가계뷰 기획 지도 열기 ↗',
   },
   {
     id: 'community-post', icon: '📝', area: '커뮤니티', title: '게시글·데이터 카드',
     summary: '글·사진·가계부 통계 카드를 조합하고 실제 공개 모습을 확인한 뒤 발행', status: 'design', product: '14개 데이터 카드 확정', scope: '정식 출시', owners: ['대표', '아내', '보라', '개발자'], next: '변호사 자산·수입 카드 1문항 회신 후 착수', updated: '08.25',
     decisions: ['종류→범위→기간 3단계로 카드를 선택', '발행 전 공개 미리보기는 건너뛸 수 없음', '숫자 가리기·사진 EXIF 제거·사진 최대 20장'],
-    excluded: ['선택하지 않은 통계 자동 삽입', '앱이 개인정보를 자동 탐지한다고 오인시키는 문구'], doc: '가계뷰 데이터 카드 14묶음 · 화면 S5',
+    excluded: ['선택하지 않은 통계 자동 삽입', '앱이 개인정보를 자동 탐지한다고 오인시키는 문구'], doc: '가계뷰 데이터 카드 14묶음 · 화면 S5', url: 'https://hubdesign-nine.vercel.app/screens/community-review-map.html', webLabel: '가계뷰 기획 지도 열기 ↗',
   },
   {
     id: 'community-reaction', icon: '❤️', area: '커뮤니티', title: '반응·팔로우·안전',
     summary: '댓글·하트·팔로우로 관계를 만들고 차단·신고·제재로 안전을 지킴', status: 'design', product: '공통 규칙 확정', scope: '정식 출시', owners: ['대표', '보라', '개발자'], next: '이용규칙·신고 문구와 앱 화면 동기화', updated: '08.25',
     decisions: ['댓글 답글은 1단까지', '차단은 목록·댓글·알림·프로필에서 양방향 적용', '신고·제재 기준은 운영자 명세 v2.0이 정본'],
-    excluded: ['운영자가 개인 금융내용을 직접 심사', '좋아요 수만으로 픽 자동 선정'], doc: '운영자페이지 구현명세 v2.0 §3 · 보라 이용규칙 초안',
+    excluded: ['운영자가 개인 금융내용을 직접 심사', '좋아요 수만으로 픽 자동 선정'], doc: '운영자페이지 구현명세 v2.0 §3 · 보라 이용규칙 초안', url: 'https://hubdesign-nine.vercel.app/screens/community-review-map.html', webLabel: '가계뷰 기획 지도 열기 ↗',
   },
   {
     id: 'challenge', icon: '🏆', area: '챌린지', title: '자동 인증 챌린지 2종',
     summary: '가계부 기록과 소비 행동을 별도 인증 없이 연결하는 베타 실험', status: 'decision', product: 'MVP 축소 결정', scope: '베타 제한 테스트', owners: ['대표', '보라', '개발자'], next: '베타에서 시험할 최종 2종과 성공 기준 재확인', updated: '08.18',
     decisions: ['챌린지는 베타에서 숨기고 2종만 제한 테스트', '참가비를 걷어 나눠주는 방식은 영구 금지', '가계부 데이터로 자동 인증하고 페널티는 없음'],
-    excluded: ['참가비 상금 분배', '금융상품 가입 미션', '전체 챌린지 공개 출시'], doc: '보라 초안_베타_챌린지_2종 · 커뮤니티 vFinal',
+    excluded: ['참가비 상금 분배', '금융상품 가입 미션', '전체 챌린지 공개 출시'], doc: '보라 초안_베타_챌린지_2종 · 커뮤니티 vFinal', url: 'https://koowwook.github.io/moidit-product-control/briefs/beta-ops.html', webLabel: '베타·운영 지도 열기 ↗',
   },
   {
     id: 'challenge-lounge', icon: '💬', area: '챌린지', title: '라운지·배지·보상',
     summary: '참여자끼리 경험을 나누고 완주 결과를 프로필에 남기는 보조 기능', status: 'decision', product: '도움방 OFF 파급 미결', scope: '베타 제외 가능', owners: ['대표', '보라', '개발자'], next: '이웃 탭 구성과 도움메이트 배지 유지 여부 결정', updated: '08.18',
     decisions: ['라운지는 참여 중인 챌린지만 접근', '완주 배지와 생활 페르소나 라벨을 구분', '상품은 조건 충족자 중 무작위 추첨'],
-    excluded: ['실시간 채팅', '경쟁 순위를 과도하게 강조'], doc: '커뮤니티챌린지 vFinal · 보라 운영 초안',
+    excluded: ['실시간 채팅', '경쟁 순위를 과도하게 강조'], doc: '커뮤니티챌린지 vFinal · 보라 운영 초안', url: 'https://koowwook.github.io/moidit-product-control/briefs/beta-ops.html', webLabel: '베타·운영 지도 열기 ↗',
   },
   {
     id: 'pricing', icon: '💳', area: '사업·운영', title: '요금제·이용권한',
     summary: '무료와 유료 사용자가 어떤 결과와 기능을 이용할 수 있는지 정하는 상품 구조', status: 'decision', product: '정본 충돌 확인 필요', scope: '결제 개발 전', owners: ['대표', '아내', '개발자', '법무'], next: '3단과 2단 중 최신 결정을 대표가 확인해 전 문서 동기화', updated: '08.25',
     decisions: ['AI 횟수만으로 상위 상품을 판매하지 않음', '커뮤니티 결산 열람권이 최근 유료 혜택으로 연결됨', '8주 코치 프로그램은 구독과 별도'],
-    excluded: ['Pro Max', '월 10,000원 코치팩'], doc: '관제탑 브리핑 vs 가계뷰 v2.4 · 수익구조 정본',
+    excluded: ['Pro Max', '월 10,000원 코치팩'], doc: '관제탑 브리핑 vs 가계뷰 v2.4 · 수익구조 정본', url: 'https://koowwook.github.io/moidit-product-control/briefs/pricing.html', webLabel: '상품·결제 지도 열기 ↗',
   },
   {
     id: 'payment', icon: '🧾', area: '사업·운영', title: '웹결제·환불·약관',
     summary: '토스 결제, 구독 권한, 환불과 약관 동의를 하나의 흐름으로 관리', status: 'design', product: '심사 자료·약관 존재', scope: '정식 출시', owners: ['대표', '개발자', '법무'], next: '최신 요금제 확정 후 결제·환불·약관 일괄 수정', updated: '08.24',
     decisions: ['웹 결제 경로와 성공·실패·환불 화면 분리', '스토어 환불과 서버 권한을 동기화', '약관 5종 v1.4에 최신 커뮤니티·개인정보 규칙 반영'],
-    excluded: ['미확정 요금제로 결제 화면 먼저 확정'], doc: '11_웹결제_홈페이지 · 약관 5종 v1.4',
+    excluded: ['미확정 요금제로 결제 화면 먼저 확정'], doc: '11_웹결제_홈페이지 · 약관 5종 v1.4', url: 'https://koowwook.github.io/moidit-product-control/briefs/pricing.html', webLabel: '상품·결제 지도 열기 ↗',
   },
   {
     id: 'admin-beta', icon: '🎛️', area: '사업·운영', title: '운영자·베타 관제',
     summary: 'AI·분류·커뮤니티 품질과 베타 성적표를 운영자가 확인하는 내부 도구', status: 'design', product: 'P0 명세 확정·회신 대기', scope: '9월 베타 선행', owners: ['대표', '보라', '개발자', 'AI'], next: '공수·2FA·질문로그·환불 동기화 등 회신 5건 수령', updated: '08.18',
     decisions: ['AI·분류·만족도 3대 품질 루프', '운영자도 민감정보와 AI 채팅 원문을 임의로 볼 수 없음', '베타 합격선은 크래시 99%·핵심완료 80%·7일 재방문 25%'],
-    excluded: ['민감정보 DB 탐색기 노출', '관리자 마음대로 추첨 결과 변경'], doc: '운영자페이지 구현명세 v2.0 · 베타 운영계획 v1.1',
+    excluded: ['민감정보 DB 탐색기 노출', '관리자 마음대로 추첨 결과 변경'], doc: '운영자페이지 구현명세 v2.0 · 베타 운영계획 v1.1', url: 'https://koowwook.github.io/moidit-product-control/briefs/beta-ops.html', webLabel: '베타·운영 지도 열기 ↗',
   },
 ];
 
@@ -513,7 +514,7 @@ export default function Home() {
             <div className="excluded"><h3>🚫 하지 않는 것</h3>{selected.excluded.length ? <ul>{selected.excluded.map((item) => <li key={item}>{item}</li>)}</ul> : <p>별도로 폐기된 항목이 없습니다.</p>}</div>
           </div>
           <div className="next-box"><span>다음 행동</span><strong>{selected.next}</strong><small>담당 · {selected.owners.join(' · ')}</small></div>
-          <div className="doc-box"><span>원문 위치</span><code>{selected.doc}</code>{selected.url && <a href={selected.url} target="_blank" rel="noreferrer">웹 문서 열기 ↗</a>}<small>정확한 문구·세부 명세를 확인할 때만 원문을 봅니다.</small></div>
+          <div className="doc-box"><span>원문 위치</span><code>{selected.doc}</code>{selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.webLabel ?? '상세 웹 문서 열기 ↗'}</a>}<small>정확한 문구·세부 명세를 확인할 때만 원문을 봅니다.</small></div>
         </section>
       </div>}
 
