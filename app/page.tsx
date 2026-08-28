@@ -125,14 +125,14 @@ const features: Feature[] = [
   {
     id: 'transaction-input', icon: '✍️', area: '가계부', title: '거래 입력·수정',
     summary: '지출·수입·저축·이체를 직접 넣고 수정하거나 삭제하는 기본 기능', status: 'qa', product: '입력 유형 확정', scope: '9월 베타', owners: ['대표', '아내', '개발자'], next: '유형별 입력값 보존·삭제 예외 확인', updated: '08.18',
-    decisions: ['지출·수입·저축·이체를 구분해 입력', '수정 시 원본과 변경값을 함께 확인', '이체·입금 개인명은 서버에 저장하지 않음'],
-    excluded: ['운영자에게 알림 원문 제공'], doc: '화면구성 v8.1 · 서버미저장 구현지시 v1.1',
+    decisions: ['지출·수입·이체를 구분해 입력하고 저축은 받는 자산 성격으로 판정', '수정 시 기존 잔액 효과를 되돌린 뒤 변경값을 한 번만 반영', '이체·입금 개인명은 서버에 저장하지 않음'],
+    excluded: ['운영자에게 알림 원문 제공'], doc: '거래입력 2026-05-22 · 기록화면 2026-05-27 · 추가검수 2026-06-08', url: 'https://koowwook.github.io/moidit-product-control/checklists/ledger-tab-260828.html', webLabel: '가계부 탭 92개 점검표 열기 ↗',
   },
   {
     id: 'calendar-list', icon: '📅', area: '가계부', title: '달력·거래 목록',
     summary: '날짜별 기록과 월간 흐름을 오가며 거래 내역을 확인하는 화면', status: 'ready', product: '1차 구현 완료', scope: '9월 베타', owners: ['아내', '개발자'], next: '빈 상태·긴 목록 성능만 베타 확인', updated: '08.18',
     decisions: ['달력과 목록을 같은 거래 데이터로 연결', '날짜·카테고리·결제수단으로 탐색', '데이터가 없을 때 첫 기록 행동을 안내'],
-    excluded: [], doc: '기록화면 토스형 달력리스트 프로토타입 · 화면구성 v8.1',
+    excluded: [], doc: '기록화면 토스형 달력리스트 프로토타입 · 화면구성 v8.1', url: 'https://koowwook.github.io/moidit-product-control/checklists/ledger-tab-260828.html', webLabel: '가계부 탭 92개 점검표 열기 ↗',
   },
   {
     id: 'budget', icon: '🎯', area: '가계부', title: '지출 예산·목표',

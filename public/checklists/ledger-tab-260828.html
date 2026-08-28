@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모이딧 가계부 탭 실기기 점검표 — 2026-08-28</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1B2B4B;--ink:#1E293B;--sub:#64748B;--line:#E2E8F0;--bg:#F8FAFC;
+    --ok:#16A34A;--okbg:#F0FDF4;--warn:#B45309;--warnbg:#FFFBEB;--no:#B91C1C;--nobg:#FEF2F2;--blue:#2563EB;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:20px 12px 70px;}
+  .wrap{max-width:760px;margin:0 auto;}
+  .hero{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:14px;}
+  .hero h1{font-size:20px;font-weight:900;}
+  .hero p{font-size:12.5px;opacity:.88;margin-top:6px;}
+  .prog{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:8px 12px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--navy);
+    display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .prog button{border:1px solid var(--line);background:#F8FAFC;border-radius:7px;padding:4px 10px;font-size:11.5px;
+    font-family:inherit;color:var(--sub);cursor:pointer;font-weight:700;}
+  .prog button.main{background:#EFF6FF;border-color:#BFDBFE;color:var(--blue);}
+  section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 16px 12px;margin-bottom:13px;}
+  h2{font-size:15.5px;font-weight:900;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .time{font-size:11px;font-weight:700;color:var(--blue);background:#EFF6FF;border-radius:6px;padding:1px 8px;}
+  .why{font-size:12px;color:var(--sub);margin:4px 0 10px;}
+  .item{display:flex;gap:10px;padding:10px 8px;border-top:1px solid #F1F5F9;border-radius:8px;}
+  .item input{display:none;}
+  .item.done .t{color:#94A3B8;text-decoration:line-through;}
+  .item.done .x{opacity:.45;}
+  .item.fail{background:var(--nobg);}
+  .item.fail .t{color:var(--no);}
+  .stb{display:flex;flex-direction:column;gap:5px;flex:none;}
+  .stb button{width:52px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;
+    font-size:11px;font-weight:800;cursor:pointer;color:#94A3B8;font-family:inherit;padding:0;}
+  .stb .bp.on{background:var(--okbg);border-color:var(--ok);color:var(--ok);}
+  .stb .bf.on{background:#fff;border-color:var(--no);color:var(--no);}
+  .memo{display:none;margin-top:7px;}
+  .memo.show{display:block;}
+  .memo textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;
+    font-family:inherit;font-size:12.5px;color:var(--ink);background:#fff;resize:vertical;}
+  .memo textarea:focus{outline:2px solid #BFDBFE;border-color:var(--blue);}
+  .sst{font-size:11px;font-weight:600;color:var(--sub);}
+  .t{font-size:13.5px;font-weight:700;}
+  .x{font-size:12.3px;color:#475569;margin-top:2px;}
+  .x b{color:var(--navy);}
+  .pass{color:var(--ok);font-weight:700;}
+  .bug{display:inline-block;background:var(--nobg);color:var(--no);border:1px solid #FCA5A5;border-radius:6px;
+    font-size:10.5px;font-weight:800;padding:0 6px;margin-left:5px;vertical-align:1px;}
+  .chk{display:inline-block;background:#EFF6FF;color:var(--blue);border:1px solid #BFDBFE;border-radius:6px;
+    font-size:10.5px;font-weight:800;padding:0 6px;margin-left:5px;vertical-align:1px;}
+  .note{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:8px;padding:8px 11px;font-size:12px;color:#3730A3;margin-top:10px;line-height:1.65;}
+  .fail{background:var(--warnbg);border:1px solid #FCD34D;border-radius:8px;padding:8px 11px;font-size:12px;color:#92400E;margin-top:10px;line-height:1.65;}
+  footer{text-align:center;color:var(--sub);font-size:11.5px;margin-top:20px;}
+  .prep{background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:9px;padding:9px 11px;margin:8px 0 11px;font-size:12px;color:#334155;}
+  .prep b{color:var(--navy);}
+  .danger{border-color:#FCA5A5;background:#FFFBFB;}
+  .policy{border-color:#FCD34D;background:#FFFEF7;}
+  .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px;font-size:11.5px;}
+  .legend span{background:rgba(255,255,255,.12);border-radius:7px;padding:5px 7px;}
+  @media(max-width:560px){.legend{grid-template-columns:1fr}.hero{padding:17px 16px}.item{padding-left:2px;padding-right:2px}.stb button{width:47px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>📒 가계부 탭 실기기 점검표</h1>
+    <p><b>화면을 실제로 하나씩 누르면서</b> 기록·달력·거래 입력·수정·삭제·복원·공동가계부까지 확인하는 순서표입니다. 항목마다 <b>[✅ 됨] / [❌ 안됨]</b>을 누르고, 실패하면 기기·계정·직전 행동을 메모하세요. 체크 결과는 이 브라우저에 저장되며 PC에서는 결과 파일로도 연결할 수 있습니다.</p>
+    <div class="legend">
+      <span>✅ 됨 = 화면뿐 아니라 <b>목록·합계·자산 잔액</b>까지 일치</span>
+      <span>❌ 안됨 = 하나라도 다르거나 경로를 찾을 수 없음</span>
+      <span>🔍 정책확인 = 문서와 화면이 다르면 화면을 캡처해 결정 필요</span>
+      <span>🔴 회귀 = 과거에 실제로 발견된 문제를 다시 확인</span>
+    </div>
+  </div>
+
+  <div class="prog">
+    <span id="pcount">…</span>
+    <span id="sync" class="sst">🔄 연결 중…</span>
+    <span id="sstat" class="sst"></span>
+    <span style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button id="copy" class="main">📋 결과 복사</button>
+      <button id="undo" title="지워진 체크·메모 되살리기">↩ 되돌리기</button>
+      <button id="reconnect" class="main" style="display:none">🔄 저장 재연결</button>
+      <button id="connect" class="main">💾 결과 파일 연결</button>
+      <button id="dl" title="결과를 파일로 내려받기">⬇ 내보내기</button>
+      <button id="reset">초기화</button>
+    </span>
+  </div>
+
+  <div id="histbox" style="display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin:-6px 0 14px;font-size:12.5px;">
+    <b style="font-size:13px;">↩ 되돌리기 — 저장 시점 목록</b>
+    <div style="color:var(--sub);font-size:11.5px;margin:2px 0 8px;">
+      체크·메모는 저장될 때마다 자동 백업됩니다. 지워졌다면 아래에서 그 시점으로 되살리세요.
+      (되돌린 뒤에도 지금 상태가 백업에 남아 다시 되돌릴 수 있습니다.)</div>
+    <div id="histlist">불러오는 중…</div>
+  </div>
+
+  <section class="policy">
+    <h2>시작 전 준비 <span class="time">약 10분</span></h2>
+    <div class="why">실제 돈이 아닌 테스트 자료로 진행합니다. 아래 기준값을 먼저 적어두면 잔액이 맞는지 숫자로 판단할 수 있습니다.</div>
+    <div class="prep"><b>기기 A</b>: 대표 계정 · <b>기기 B</b>: 배우자/구성원 계정 · 두 기기 모두 앱 버전과 OS 버전을 종합 메모에 기록<br><b>테스트 자산</b>: 생활비 통장 1,000,000원 · 저축 통장 500,000원 · 현금 100,000원 · 신용카드 사용액 0원 · 부채 원금 1,000,000원<br><b>공통 규칙</b>: 각 항목 전후 화면 캡처. 거래를 만든 뒤에는 반드시 ①선택일 목록 ②월 합계 ③연결 자산 잔액 ④다른 기기 화면을 확인합니다.</div>
+    <div class="item" data-id="L00-01"><input type="checkbox"><div><div class="t">점검용 계정·기기·앱 버전 기록</div><div class="x"><b>행동</b>: 기기 A/B의 계정 역할, OS, 앱 버전, 점검 시작 시간을 종합 메모에 적기.<br><span class="pass">통과</span>: 어느 계정과 배포본에서 생긴 결과인지 나중에도 식별 가능.</div></div></div>
+    <div class="item" data-id="L00-02"><input type="checkbox"><div><div class="t">기준 자산 5종의 시작 잔액 캡처</div><div class="x"><b>행동</b>: 생활비·저축·현금·신용카드·부채 상세를 각각 열어 시작 숫자를 캡처.<br><span class="pass">통과</span>: 가계부 입력 전 기준값을 모두 확인할 수 있음. 만들 수 없는 자산이 있으면 자산명과 이유 메모.</div></div></div>
+    <div class="item" data-id="L00-03"><input type="checkbox"><div><div class="t">공동가계부 연결 상태 확인</div><div class="x"><b>행동</b>: 기기 A에서 구성원 목록을 열고 기기 B 계정이 같은 가계부에 들어와 있는지 확인한 뒤, B에서도 가계부 첫 화면 열기.<br><span class="pass">통과</span>: 두 기기에 같은 가계부명·구성원이 보이고 재로그인 요구나 온보딩 재노출이 없음.</div></div></div>
+    <div class="item" data-id="L00-04"><input type="checkbox"><div><div class="t">테스트 중 실제 알림·자동입력 혼입 방지</div><div class="x"><b>행동</b>: 기존 미확인 내역 수를 기록하고 실제 카드 알림이 들어오면 별도로 표시.<br><span class="pass">통과</span>: 수동 점검 거래와 자동수집 거래를 구분할 수 있고 실제 개인정보를 메모에 복사하지 않음.</div></div></div>
+  </section>
+
+  <section>
+    <h2>1. 가계부 탭 진입·달력·일별 목록 <span class="time">약 20분</span></h2>
+    <div class="prep"><b>기준</b>: 가계부 탭은 월 달력과 선택한 날짜의 거래 목록이 한 화면 흐름으로 이어지고, 처음에는 오늘이 선택되어야 합니다.</div>
+    <div class="item" data-id="L01-01"><input type="checkbox"><div><div class="t">탭 첫 진입은 오늘·현재 가계부 기간</div><div class="x"><b>행동</b>: 다른 탭에서 가계부 탭을 처음 누르기.<br><span class="pass">통과</span>: 오늘 날짜가 선택되고 현재 기간의 월 제목·달력·오늘 거래가 서로 일치. 빈 화면이 잠깐 나타나도 최종 데이터가 3초 안에 표시.</div></div></div>
+    <div class="item" data-id="L01-02"><input type="checkbox"><div><div class="t">월 달력 날짜별 금액과 일별 목록 합계 일치</div><div class="x"><b>행동</b>: 거래가 있는 날짜 3개를 차례로 누르기.<br><span class="pass">통과</span>: 누른 날짜의 강조가 즉시 이동하고, 달력에 표시된 수입·지출 금액과 아래 목록 합계가 매번 같음.</div></div></div>
+    <div class="item" data-id="L01-03"><input type="checkbox"><div><div class="t">빈 날짜를 눌렀을 때 이전 거래가 남지 않음</div><div class="x"><b>행동</b>: 거래 있는 날을 본 뒤 거래 없는 날 선택.<br><span class="pass">통과</span>: 이전 날짜의 목록이 사라지고 빈 상태 안내가 선택일 기준으로 표시. 월 합계는 바뀌지 않음.</div></div></div>
+    <div class="item" data-id="L01-04"><input type="checkbox"><div><div class="t">세로 스크롤 시 월 달력→주간 바 전환</div><div class="x"><b>행동</b>: 거래가 많은 날에서 아래로 천천히 스크롤하고 다시 맨 위로 올리기.<br><span class="pass">통과</span>: 월 달력이 주간 날짜 바로 자연스럽게 접히고 선택일은 유지. 위로 돌아오면 월 달력이 복원되며 화면이 튀지 않음.</div></div></div>
+    <div class="item" data-id="L01-05"><input type="checkbox"><div><div class="t">같은 주 날짜 이동 시 목록만 정확히 교체</div><div class="x"><b>행동</b>: 접힌 주간 바에서 같은 주의 앞·뒤 날짜를 연속 선택.<br><span class="pass">통과</span>: 주간 바 위치는 유지되고 날짜·일별 합계·목록이 누른 날로만 바뀜. 직전 날짜 데이터가 섞이지 않음.</div></div></div>
+    <div class="item" data-id="L01-06"><input type="checkbox"><div><div class="t">주 경계와 월 경계 넘기기</div><div class="x"><b>행동</b>: 주간 바를 좌우로 넘겨 다음 주, 이전 주, 다음 달 1일과 이전 달 말일을 선택.<br><span class="pass">통과</span>: 주·월 제목과 선택일이 함께 바뀌고 월 경계에서 날짜가 중복·누락되지 않음.</div></div></div>
+    <div class="item" data-id="L01-07"><input type="checkbox"><div><div class="t">빠르게 월을 왕복해도 마지막 선택만 표시</div><div class="x"><b>행동</b>: 이전달→다음달→이전달을 빠르게 5회 넘기고 특정 날짜 선택.<br><span class="pass">통과</span>: 로딩이 끝난 뒤 마지막으로 선택한 월·날짜만 표시되고 다른 달 거래가 섞이거나 앱이 멈추지 않음.</div></div></div>
+    <div class="item" data-id="L01-08"><input type="checkbox"><div><div class="t">앱 종료·재실행 후 표시 기준</div><div class="x"><b>행동</b>: 과거 날짜를 선택한 상태에서 앱 강제종료 후 재실행, 가계부 탭 진입.<br><span class="pass">통과</span>: 제품 기준에 따라 오늘 또는 직전 선택일 중 하나로 일관되게 진입하며 월 제목·선택일·목록이 서로 어긋나지 않음. 실제 동작을 메모.</div></div></div>
+  </section>
+
+  <section class="policy">
+    <h2>2. 거래 입력창 구조·필수값 <span class="time">약 20분</span></h2>
+    <div class="why">문서에는 ‘지출·수입·이체’ 3개 입력 유형과 저축 자동판정이 최신안으로 기록되어 있으나, 이후 자료에는 저축 입력 경로가 별도로 표현된 흔적이 있습니다. 화면을 억지로 맞다고 판단하지 말고 실제 탭과 결과를 기록합니다.</div>
+    <div class="item" data-id="L02-01"><input type="checkbox"><div><div class="t">입력 유형 탭·버튼 명칭 확인 <span class="chk">🔍 정책확인</span></div><div class="x"><b>행동</b>: + 버튼을 누르고 상단 입력 유형을 왼쪽부터 모두 기록·캡처.<br><span class="pass">통과</span>: 같은 유형이 중복되지 않고 지출·수입·이체 경로를 찾을 수 있음. ‘저축’이 별도라면 위치와 동작을 메모.</div></div></div>
+    <div class="item" data-id="L02-02"><input type="checkbox"><div><div class="t">0원·빈 금액 저장 차단</div><div class="x"><b>행동</b>: 금액을 비운 채 저장, 0원 입력 후 저장, 숫자를 모두 지운 후 저장.<br><span class="pass">통과</span>: 저장되지 않고 금액 필드 가까이에 이해 가능한 안내. 뒤로 갔다 와도 0원 거래가 목록에 생기지 않음.</div></div></div>
+    <div class="item" data-id="L02-03"><input type="checkbox"><div><div class="t">금액 키패드 경계값·표시</div><div class="x"><b>행동</b>: 1원, 999원, 1,000원, 9,999,999원, 허용 최대보다 큰 값을 차례로 입력.<br><span class="pass">통과</span>: 쉼표가 정확하고 음수·소수·문자 입력 불가. 최대 초과 시 잘림이 아니라 이유를 안내하며 앱이 종료되지 않음.</div></div></div>
+    <div class="item" data-id="L02-04"><input type="checkbox"><div><div class="t">날짜·시간 변경과 미래 날짜</div><div class="x"><b>행동</b>: 오늘 00:00/23:59, 어제, 월말, 미래 날짜를 각각 선택해 저장 시도.<br><span class="pass">통과</span>: 허용 범위는 정확히 저장되고 금지된 미래 거래는 저장 전에 안내. 저장된 거래는 선택한 달·날짜에 한 번만 표시.</div></div></div>
+    <div class="item" data-id="L02-05"><input type="checkbox"><div><div class="t">메모 입력 경계값과 특수문자</div><div class="x"><b>행동</b>: 빈 메모, 한글·영문·숫자·이모지·줄바꿈, 매우 긴 문장을 입력.<br><span class="pass">통과</span>: 허용 글자는 저장 후 그대로 보이고 제한 초과는 입력 중 안내. 글자가 깨지거나 화면 밖으로 넘치지 않음.</div></div></div>
+    <div class="item" data-id="L02-06"><input type="checkbox"><div><div class="t">저장 연타·뒤로가기 중복 방지</div><div class="x"><b>행동</b>: 같은 거래에서 저장을 빠르게 3회 누르고, 저장 직후 뒤로가기를 누름.<br><span class="pass">통과</span>: 거래는 정확히 1건만 생성되고 잔액도 1회만 변동. 저장 중 버튼이 잠기거나 처리 상태가 보임.</div></div></div>
+    <div class="item" data-id="L02-07"><input type="checkbox"><div><div class="t">입력 취소와 작성 중 내용 처리</div><div class="x"><b>행동</b>: 금액·카테고리·메모를 입력한 뒤 X/뒤로가기/앱 전환을 각각 시도.<br><span class="pass">통과</span>: 작성 내용이 사라질 상황에는 확인 안내가 있고 ‘계속 작성/나가기’가 정확히 동작. 취소한 거래는 어디에도 반영되지 않음.</div></div></div>
+  </section>
+
+  <section>
+    <h2>3. 지출 입력·카테고리·결제수단 <span class="time">약 30분</span></h2>
+    <div class="prep"><b>기준 거래</b>: 생활비 통장 잔액 1,000,000원에서 식비 12,300원을 지출하면 987,700원이 되어야 합니다.</div>
+    <div class="item" data-id="L03-01"><input type="checkbox"><div><div class="t">계좌 지출 12,300원 기본 흐름</div><div class="x"><b>행동</b>: 지출→식비 하위분류→생활비 통장→12,300원 저장.<br><span class="pass">통과</span>: 선택일 목록에 1건, 월 지출 +12,300원, 생활비 통장 987,700원. 수입·저축·이체 합계는 변하지 않음.</div></div></div>
+    <div class="item" data-id="L03-02"><input type="checkbox"><div><div class="t">현금 지출 5,000원</div><div class="x"><b>행동</b>: 현금을 결제수단으로 5,000원 지출.<br><span class="pass">통과</span>: 현금 100,000→95,000원, 월 지출 +5,000원. 생활비 통장과 카드 금액은 그대로.</div></div></div>
+    <div class="item" data-id="L03-03"><input type="checkbox"><div><div class="t">신용카드 지출과 카드 사용액</div><div class="x"><b>행동</b>: 신용카드로 30,000원 지출 저장.<br><span class="pass">통과</span>: 카드 사용액/결제예정액이 30,000원 증가하고 지출 합계도 +30,000원. 연결 통장 잔액은 카드 결제 전이라 즉시 줄지 않음.</div></div></div>
+    <div class="item" data-id="L03-04"><input type="checkbox"><div><div class="t">체크카드 지출의 출금계좌 연동</div><div class="x"><b>행동</b>: 체크카드로 7,700원 지출.<br><span class="pass">통과</span>: 지출 +7,700원이며 체크카드 연결계좌가 정확히 7,700원 감소. 신용카드 결제예정액에는 포함되지 않음.</div></div></div>
+    <div class="item" data-id="L03-05"><input type="checkbox"><div><div class="t">지출 카테고리는 지출 분류만 표시</div><div class="x"><b>행동</b>: 지출 카테고리 선택창을 열고 모든 대분류·하위분류 확인.<br><span class="pass">통과</span>: 수입 전용 분류가 섞이지 않고 대분류 선택 후 올바른 하위분류가 표시. 하위분류가 없는 경우 만들기 안내가 명확함.</div></div></div>
+    <div class="item" data-id="L03-06"><input type="checkbox"><div><div class="t">최근 결제수단 표시와 실제 선택</div><div class="x"><b>행동</b>: 생활비 통장으로 저장 후 새 지출 입력창 다시 열기.<br><span class="pass">통과</span>: 최근 사용 수단에 ‘최근’ 표시가 보이고, 자동 선택 여부와 무관하게 사용자가 다른 수단으로 바꿀 수 있음. 자동입력에서는 감지된 수단을 우선.</div></div></div>
+    <div class="item" data-id="L03-07"><input type="checkbox"><div><div class="t">숨김·삭제·연결해제 자산은 결제수단에서 안전 처리</div><div class="x"><b>행동</b>: 지출 입력창을 열어둔 채 다른 기기에서 선택 중인 자산을 숨김/삭제/연결해제 후 저장.<br><span class="pass">통과</span>: 존재하지 않는 수단으로 저장되지 않고 다시 선택하라는 안내. 기존 거래는 이름 또는 ‘삭제된 자산’ 표기로 열람 가능하며 금액 보존.</div></div></div>
+    <div class="item" data-id="L03-08"><input type="checkbox"><div><div class="t">같은 지출을 날짜·수단만 달리 연속 입력</div><div class="x"><b>행동</b>: 같은 금액·메모를 오늘 계좌, 어제 현금으로 각각 저장.<br><span class="pass">통과</span>: 사용자가 직접 만든 2건은 중복으로 오판해 삭제하지 않고 각각 올바른 날짜·자산에 반영.</div></div></div>
+  </section>
+
+  <section>
+    <h2>4. 수입·이체·저축·부채 판정 <span class="time">약 35분</span></h2>
+    <div class="why">이 구간은 ‘거래가 보인다’만으로 통과시키지 않습니다. 월 합계에서 어느 칸에 잡혔는지와 양쪽 자산 잔액을 함께 봅니다.</div>
+    <div class="item" data-id="L04-01"><input type="checkbox"><div><div class="t">일반계좌 수입 100,000원</div><div class="x"><b>행동</b>: 수입→급여/기타수입→생활비 통장에 100,000원 저장.<br><span class="pass">통과</span>: 월 수입 +100,000원, 통장 잔액 +100,000원. 지출·저축·이체는 불변.</div></div></div>
+    <div class="item" data-id="L04-02"><input type="checkbox"><div><div class="t">수입 출처와 입금계좌 구분</div><div class="x"><b>행동</b>: 수입 입력창에서 출처 카테고리와 입금계좌를 각각 다른 값으로 선택해 저장 후 수정창 열기.<br><span class="pass">통과</span>: ‘어디서 벌었는지’와 ‘어디에 들어왔는지’가 뒤바뀌지 않고 수정창에도 그대로 유지.</div></div></div>
+    <div class="item" data-id="L04-03"><input type="checkbox"><div><div class="t">내 계좌 간 일반 이체 50,000원</div><div class="x"><b>행동</b>: 생활비 통장→현금 또는 다른 일반계좌로 50,000원 이체.<br><span class="pass">통과</span>: 보내는 곳 -50,000원, 받는 곳 +50,000원, 순자산 불변. 수입·지출에 중복 집계되지 않고 이체로만 표시.</div></div></div>
+    <div class="item" data-id="L04-04"><input type="checkbox"><div><div class="t">같은 계좌로 보내기 차단</div><div class="x"><b>행동</b>: 보내는 계좌와 받는 계좌를 동일하게 선택하거나 선택 순서를 바꿔 시도.<br><span class="pass">통과</span>: 저장 전 차단하고 이유 안내. 잔액·목록·통계 변화 없음.</div></div></div>
+    <div class="item" data-id="L04-05"><input type="checkbox"><div><div class="t">저축통장으로 이동 시 저축 판정 <span class="chk">🔍 정책확인</span></div><div class="x"><b>행동</b>: 생활비 통장→저축 통장 80,000원 이동.<br><span class="pass">통과</span>: 출금 -80,000원·저축 +80,000원·순자산 불변. 월 ‘저축’에 80,000원이 잡히며 일반 수입·지출에는 잡히지 않음. 입력 탭 명칭도 메모.</div></div></div>
+    <div class="item" data-id="L04-06"><input type="checkbox"><div><div class="t">저축통장에서 일반계좌로 되돌리기</div><div class="x"><b>행동</b>: 직전 80,000원 저축 후 저축통장→생활비 통장 30,000원 이동.<br><span class="pass">통과</span>: 두 자산 잔액은 각각 정확히 변하고 월 저축 실적 계산이 정책대로 감소/별도 인출 표시. 결과가 단순 수입으로 부풀지 않음.</div></div></div>
+    <div class="item" data-id="L04-07"><input type="checkbox"><div><div class="t">신용카드 대금 납부 이체</div><div class="x"><b>행동</b>: 카드 지출이 있는 상태에서 생활비 통장→신용카드 30,000원 납부.<br><span class="pass">통과</span>: 통장 -30,000원, 카드 미결제액 -30,000원. 최초 소비 지출만 남고 납부가 두 번째 지출로 중복 집계되지 않음.</div></div></div>
+    <div class="item" data-id="L04-08"><input type="checkbox"><div><div class="t">ATM 현금 인출</div><div class="x"><b>행동</b>: 생활비 통장→현금 20,000원 이동.<br><span class="pass">통과</span>: 통장 -20,000원, 현금 +20,000원, 순자산과 지출 합계 불변. 거래 설명은 현금 인출/이체로 이해 가능.</div></div></div>
+    <div class="item" data-id="L04-09"><input type="checkbox"><div><div class="t">부채 원금·이자 혼합 상환</div><div class="x"><b>행동</b>: 부채에 110,000원 상환(원금 100,000원·이자 10,000원) 경로가 있으면 입력.<br><span class="pass">통과</span>: 통장 -110,000원, 부채 원금 1,000,000→900,000원. 원금 100,000원은 원금상환/이체, 이자 10,000원만 지출. 총 210,000원처럼 중복 반영되지 않음.</div></div></div>
+    <div class="item" data-id="L04-10"><input type="checkbox"><div><div class="t">부채에 입금된 일반 거래의 안내</div><div class="x"><b>행동</b>: 받는 자산을 부채로 선택해 이체 저장 시도.<br><span class="pass">통과</span>: 원금 상환임을 명확히 표시하고 필요한 원금·이자 입력을 요구. 단순 수입으로 저장되지 않음.</div></div></div>
+  </section>
+
+  <section class="danger">
+    <h2>5. 수정·유형 변경·동시 편집 <span class="time">약 30분</span></h2>
+    <div class="prep"><b>원칙</b>: 수정은 기존 효과를 먼저 되돌리고 새 효과를 정확히 한 번 적용해야 합니다. 변경 전후 숫자를 적어 계산합니다.</div>
+    <div class="item" data-id="L05-01"><input type="checkbox"><div><div class="t">지출 금액 12,300→15,000원 수정</div><div class="x"><b>행동</b>: L03-01 거래 금액만 수정.<br><span class="pass">통과</span>: 월 지출과 계좌 잔액이 차액 2,700원만큼 추가 변화. 기존 12,300원 효과가 남아 27,300원이 되지 않음.</div></div></div>
+    <div class="item" data-id="L05-02"><input type="checkbox"><div><div class="t">지출 결제수단 계좌→현금 변경</div><div class="x"><b>행동</b>: 기존 15,000원 지출의 결제수단만 현금으로 변경.<br><span class="pass">통과</span>: 원래 계좌에 15,000원이 복원되고 현금에서 15,000원이 차감. 월 지출 총액은 그대로.</div></div></div>
+    <div class="item" data-id="L05-03"><input type="checkbox"><div><div class="t">거래 날짜를 다른 달로 변경</div><div class="x"><b>행동</b>: 이번 달 지출을 지난달 말일로 변경.<br><span class="pass">통과</span>: 이번 달 목록·달력·합계에서 사라지고 지난달 해당일에 1건 표시. 자산 잔액은 총액 기준으로 추가 변화 없음.</div></div></div>
+    <div class="item" data-id="L05-04"><input type="checkbox"><div><div class="t">지출→수입 유형 변경</div><div class="x"><b>행동</b>: 10,000원 지출을 수정해 수입으로 바꾸고 입금계좌 선택.<br><span class="pass">통과</span>: 기존 지출 -10,000 효과가 제거되고 수입 +10,000 효과 적용. 연결 자산은 결과적으로 변경 전보다 20,000원 증가하며 거래는 1건만 존재.</div></div></div>
+    <div class="item" data-id="L05-05"><input type="checkbox"><div><div class="t">일반 이체→저축 이체로 받는 자산 변경</div><div class="x"><b>행동</b>: 일반계좌 간 50,000원 이체의 받는 곳을 저축통장으로 변경.<br><span class="pass">통과</span>: 이전 수신계좌에서 50,000원 회수, 저축통장 +50,000원. 월 집계도 일반 이체에서 저축으로 한 번만 이동.</div></div></div>
+    <div class="item" data-id="L05-06"><input type="checkbox"><div><div class="t">기기 A가 편집 중일 때 기기 B가 먼저 수정</div><div class="x"><b>행동</b>: 같은 거래 수정창을 두 기기에서 열고, B가 금액을 먼저 저장한 뒤 A가 오래된 화면에서 카테고리를 저장.<br><span class="pass">통과</span>: 충돌 안내 또는 안전한 최신 병합. B의 금액이 조용히 옛 값으로 덮이지 않으며 최종 거래·잔액이 일치.</div></div></div>
+    <div class="item" data-id="L05-07"><input type="checkbox"><div><div class="t">편집 중 다른 기기에서 거래 삭제</div><div class="x"><b>행동</b>: A가 수정창을 연 상태에서 B가 거래 삭제, 이후 A가 저장.<br><span class="pass">통과</span>: 삭제된 거래임을 안내하고 유령 거래로 되살아나지 않음. 사용자가 명시적으로 복원하지 않는 한 휴지통 상태 유지.</div></div></div>
+    <div class="item" data-id="L05-08"><input type="checkbox"><div><div class="t">첨부 이미지·메모 보존 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 영수증 이미지를 첨부한 거래에서 금액만 수정하고 저장, 앱 재실행 후 다시 열기.<br><span class="pass">통과</span>: 이미지와 메모가 그대로 남고 중복 업로드도 없음. 과거 ‘수정 후 이미지 사라짐’이 재발하면 캡처.</div></div></div>
+  </section>
+
+  <section class="danger">
+    <h2>6. 삭제·일괄 삭제·휴지통·복원 <span class="time">약 40분</span></h2>
+    <div class="why">삭제 버튼이 사라지는지만 보지 말고, 삭제 전 생긴 잔액·월 합계 효과가 되돌아오는지 확인합니다. 복원은 그 반대입니다.</div>
+    <div class="item" data-id="L06-01"><input type="checkbox"><div><div class="t">목록에서 지출 1건 삭제 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 날짜 목록에서 10,000원 계좌 지출 삭제.<br><span class="pass">통과</span>: 목록·달력·월 지출에서 즉시 제거되고 계좌에 10,000원 복원. 검색 결과에서도 일반 거래로 남지 않음.</div></div></div>
+    <div class="item" data-id="L06-02"><input type="checkbox"><div><div class="t">검색 결과에서 같은 방식으로 삭제 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 별도 11,000원 거래를 검색해 상세에서 삭제.<br><span class="pass">통과</span>: 목록 삭제와 똑같이 월 합계·잔액 갱신. 진입 경로에 따라 반영 여부가 달라지지 않음.</div></div></div>
+    <div class="item" data-id="L06-03"><input type="checkbox"><div><div class="t">지출·수입·이체 3건 일괄 삭제</div><div class="x"><b>행동</b>: 서로 다른 유형 3건 선택→삭제→최종 확인.<br><span class="pass">통과</span>: 선택 건수와 확인문구가 맞고 각 거래의 효과가 정확히 역산. 이체는 양쪽 자산 모두 원복, 선택하지 않은 거래는 불변.</div></div></div>
+    <div class="item" data-id="L06-04"><input type="checkbox"><div><div class="t">일괄 삭제 취소</div><div class="x"><b>행동</b>: 3건 선택 후 삭제 확인창에서 취소.<br><span class="pass">통과</span>: 선택 거래·합계·잔액이 모두 그대로. 선택 상태가 안전하게 해제되거나 유지 규칙이 일관됨.</div></div></div>
+    <div class="item" data-id="L06-05"><input type="checkbox"><div><div class="t">휴지통 진입·삭제일·30일 안내 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 설정 또는 가계부 메뉴에서 휴지통 열기.<br><span class="pass">통과</span>: 방금 삭제한 거래가 금액·유형·원래 날짜·삭제일과 함께 보이고 ‘30일 후 영구 삭제’ 기준이 명확. 경로가 없으면 ❌.</div></div></div>
+    <div class="item" data-id="L06-06"><input type="checkbox"><div><div class="t">지출 1건 복원</div><div class="x"><b>행동</b>: L06-01 거래를 휴지통에서 복원.<br><span class="pass">통과</span>: 원래 날짜·카테고리·메모·첨부로 돌아오고 월 지출 재증가, 연결계좌 재차감. 현재 날짜에 새 거래처럼 생기지 않음.</div></div></div>
+    <div class="item" data-id="L06-07"><input type="checkbox"><div><div class="t">이체 복원 시 양쪽 자산 동시 반영</div><div class="x"><b>행동</b>: 삭제한 계좌 간 이체를 복원.<br><span class="pass">통과</span>: 보내는 자산 차감·받는 자산 증가가 동시에 한 번만 적용되고 순자산 불변. 한쪽만 바뀌면 실패.</div></div></div>
+    <div class="item" data-id="L06-08"><input type="checkbox"><div><div class="t">여러 건 선택 복원·복원 연타</div><div class="x"><b>행동</b>: 3건 일괄 복원 후 복원 버튼을 빠르게 다시 누르기.<br><span class="pass">통과</span>: 각 거래 1번만 복원되고 숫자도 1번만 반영. 이미 처리됐다는 안내 또는 버튼 비활성.</div></div></div>
+    <div class="item" data-id="L06-09"><input type="checkbox"><div><div class="t">복원 대상 자산이 삭제된 경우</div><div class="x"><b>행동</b>: 테스트 거래 삭제→연결 자산 삭제/숨김→거래 복원 시도.<br><span class="pass">통과</span>: 복원할 자산을 다시 선택하게 하거나 안전하게 중단. 임의 자산에 붙거나 잔액 없는 유령 거래로 복원되지 않음.</div></div></div>
+    <div class="item" data-id="L06-10"><input type="checkbox"><div><div class="t">영구 삭제 권한과 재확인</div><div class="x"><b>행동</b>: 점검용 1원 거래만 휴지통에서 영구 삭제 시도.<br><span class="pass">통과</span>: 복구 불가 경고·대상 정보·최종 확인이 있고 완료 후 검색/복원 불가. 공동가계부의 권한 제한도 명확.</div></div></div>
+  </section>
+
+  <section class="danger">
+    <h2>7. 부부·공동가계부 두 기기 점검 <span class="time">약 45분</span></h2>
+    <div class="prep"><b>진행법</b>: 매 항목마다 A에서 행동한 뒤 B에서는 새로고침 없이 먼저 관찰하고, 필요할 때 화면을 당겨 새로고침합니다. 양쪽 최종 숫자가 같아야 통과입니다.</div>
+    <div class="item" data-id="L07-01"><input type="checkbox"><div><div class="t">A가 만든 지출이 B에 1건만 동기화</div><div class="x"><b>행동</b>: A에서 공동 생활비 통장으로 13,500원 지출 저장.<br><span class="pass">통과</span>: B에 같은 날짜·금액·분류·작성자 표시로 1건 나타나고 두 기기의 월 합계·잔액 일치.</div></div></div>
+    <div class="item" data-id="L07-02"><input type="checkbox"><div><div class="t">B가 만든 수입을 A에서 식별</div><div class="x"><b>행동</b>: B에서 공동계좌에 70,000원 수입 저장.<br><span class="pass">통과</span>: A에서 작성자가 B임을 구분할 수 있고, 공동 데이터에는 반영되지만 개인 전용 자산에 잘못 반영되지 않음.</div></div></div>
+    <div class="item" data-id="L07-03"><input type="checkbox"><div><div class="t">서로 다른 거래 동시 저장</div><div class="x"><b>행동</b>: 카운트 후 A·B가 동시에 각 1건 저장.<br><span class="pass">통과</span>: 최종 2건 모두 존재, 어느 한 건도 유실·중복되지 않음. 양쪽 월 합계는 두 건 합계와 일치.</div></div></div>
+    <div class="item" data-id="L07-04"><input type="checkbox"><div><div class="t">상대가 만든 거래 수정 권한</div><div class="x"><b>행동</b>: B가 A의 거래를 열어 금액/메모 수정 시도.<br><span class="pass">통과</span>: 허용 정책이면 작성자·수정자 이력을 남기고 양쪽 즉시 반영, 금지 정책이면 수정 전에 이유 안내. 조용히 저장 실패하지 않음.</div></div></div>
+    <div class="item" data-id="L07-05"><input type="checkbox"><div><div class="t">상대 거래 삭제 후 원작성자 화면</div><div class="x"><b>행동</b>: 권한이 있다면 B가 A의 점검 거래 삭제, A에서 관찰.<br><span class="pass">통과</span>: A에서도 거래·합계·잔액이 사라지고 삭제 사실/주체를 확인 가능. 권한이 없다면 삭제 버튼 자체 또는 최종 단계에서 명확히 제한.</div></div></div>
+    <div class="item" data-id="L07-06"><input type="checkbox"><div><div class="t">상대가 삭제한 거래를 원작성자가 복원</div><div class="x"><b>행동</b>: A가 휴지통에서 L07-05 거래 복원.<br><span class="pass">통과</span>: 양쪽에 1건만 복원되고 작성자는 원래 A로 유지. 복원한 사람 기록은 필요 시 별도이며 금액·잔액 동일.</div></div></div>
+    <div class="item" data-id="L07-07"><input type="checkbox"><div><div class="t">B 오프라인 입력 후 재연결</div><div class="x"><b>행동</b>: B 비행기모드→거래 저장 시도→앱 종료→인터넷 연결→재실행.<br><span class="pass">통과</span>: 오프라인 저장 가능 여부를 즉시 안내. 가능한 경우 재연결 후 정확히 1건 동기화, 불가능한 경우 거래가 저장됐다고 거짓 표시하지 않음.</div></div></div>
+    <div class="item" data-id="L07-08"><input type="checkbox"><div><div class="t">구성원 탈퇴 후 과거 거래 보존</div><div class="x"><b>행동</b>: 점검용 공동가계부에서 B가 나가기 전 B 작성 거래 수 기록→B 탈퇴.<br><span class="pass">통과</span>: A의 가계부에서 과거 거래·합계·잔액은 유지되고 작성자 표시는 이해 가능. B는 탈퇴 후 공동 거래를 더 이상 조회·수정 못함.</div></div></div>
+    <div class="item" data-id="L07-09"><input type="checkbox"><div><div class="t">같은 구성원 재초대 시 과거 거래 중복 방지</div><div class="x"><b>행동</b>: B를 다시 초대·수락 후 같은 월 가계부 열기.<br><span class="pass">통과</span>: 기존 B 작성 거래가 중복 생성되지 않고 현재 권한으로 다시 접근. 새 온보딩이 뜨더라도 공동가계부 데이터는 초기화되지 않음.</div></div></div>
+    <div class="item" data-id="L07-10"><input type="checkbox"><div><div class="t">앱 재실행 시 공동가계부 온보딩 재노출 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 두 기기 모두 앱 강제종료→재실행→가계부 탭.<br><span class="pass">통과</span>: 이미 연결된 사용자에게 가입/연결 온보딩이 다시 뜨지 않고 같은 공동가계부가 바로 로드.</div></div></div>
+  </section>
+
+  <section>
+    <h2>8. 검색·필터·정렬·카테고리 변경 <span class="time">약 30분</span></h2>
+    <div class="item" data-id="L08-01"><input type="checkbox"><div><div class="t">유형 필터 4종의 포함·제외</div><div class="x"><b>행동</b>: 전체→지출→수입→저축·이체 필터를 순서대로 선택.<br><span class="pass">통과</span>: 각 필터에는 해당 유형만 나오며 표시 건수·합계가 실제 거래와 맞음. 필터 해제 시 전체 복원.</div></div></div>
+    <div class="item" data-id="L08-02"><input type="checkbox"><div><div class="t">메모·금액·카테고리 검색</div><div class="x"><b>행동</b>: 고유 메모 일부, 정확한 금액, 대분류/하위분류명으로 각각 검색.<br><span class="pass">통과</span>: 조건에 맞는 거래만 나오고 삭제 거래는 일반 검색에서 제외. 결과를 눌러 정확한 상세로 이동.</div></div></div>
+    <div class="item" data-id="L08-03"><input type="checkbox"><div><div class="t">초성·띄어쓰기·대소문자·이모지 검색</div><div class="x"><b>행동</b>: ‘스타 벅스/스타벅스’, 영문 대소문자, 이모지가 든 메모를 검색.<br><span class="pass">통과</span>: 지원하는 검색 규칙이 일관되고 빈 결과/오류를 구분. 검색어를 지우면 원목록 복원.</div></div></div>
+    <div class="item" data-id="L08-04"><input type="checkbox"><div><div class="t">같은 시각 거래 정렬 안정성</div><div class="x"><b>행동</b>: 같은 날짜·시간으로 5건 저장 후 탭 왕복·새로고침 3회.<br><span class="pass">통과</span>: 거래 순서가 매번 뒤섞이지 않고 중복/누락 없음. 정렬 기준이 화면에서 이해 가능.</div></div></div>
+    <div class="item" data-id="L08-05"><input type="checkbox"><div><div class="t">카테고리 이름 변경 후 기존 거래 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 테스트 하위분류 이름 변경 후 기존 거래·검색·월 합계 확인.<br><span class="pass">통과</span>: 정책에 따라 기존 거래가 새 이름 또는 당시 이름으로 일관되게 표시되며 같은 분류가 중복 생성되지 않음.</div></div></div>
+    <div class="item" data-id="L08-06"><input type="checkbox"><div><div class="t">카테고리 삭제·병합 시 기존 거래 보호</div><div class="x"><b>행동</b>: 사용 중인 테스트 카테고리 삭제/병합 경로 시도.<br><span class="pass">통과</span>: 영향받는 거래 수와 이동 대상을 먼저 안내. 완료 후 거래가 사라지지 않고 합계 불변, 카테고리만 정책대로 이동.</div></div></div>
+    <div class="item" data-id="L08-07"><input type="checkbox"><div><div class="t">목록에는 없고 검색에만 나오는 거래 없는지 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 이번 달 검색 결과 전체 건수와 달력 날짜별 목록 건수를 대조.<br><span class="pass">통과</span>: 모든 확정 거래는 해당 날짜 목록에서도 찾을 수 있음. 검색에만 보이는 거래가 하나라도 있으면 ID/날짜 캡처.</div></div></div>
+  </section>
+
+  <section>
+    <h2>9. 고정비·할부·반복 거래 <span class="time">약 30분</span></h2>
+    <div class="item" data-id="L09-01"><input type="checkbox"><div><div class="t">지출에서 ‘고정비로 등록’</div><div class="x"><b>행동</b>: 월세 500,000원 지출 입력 중 고정비 등록 선택→반복일 설정→저장.<br><span class="pass">통과</span>: 현재 거래는 1건만 생기고 고정비 일정도 별도로 생성. ‘고정비’라는 옛 입력 유형/카테고리가 중복 생성되지 않음.</div></div></div>
+    <div class="item" data-id="L09-02"><input type="checkbox"><div><div class="t">지출에서 ‘할부로 등록’</div><div class="x"><b>행동</b>: 카드 120,000원·3개월 할부 등록.<br><span class="pass">통과</span>: 총액·회차·월별 금액·마지막 회차 반올림이 명확하고 카드 사용액이 총액/회차 중 정책에 맞게 한 번만 반영.</div></div></div>
+    <div class="item" data-id="L09-03"><input type="checkbox"><div><div class="t">나누어떨어지지 않는 할부 금액</div><div class="x"><b>행동</b>: 100,000원을 3개월로 등록.<br><span class="pass">통과</span>: 33,333+33,333+33,334처럼 합계가 정확히 100,000원이고 1원 누락/초과 없음.</div></div></div>
+    <div class="item" data-id="L09-04"><input type="checkbox"><div><div class="t">고정비 원본 수정과 이미 생성된 거래 범위</div><div class="x"><b>행동</b>: 다음 달 고정비 금액/카테고리 변경.<br><span class="pass">통과</span>: 이번 회차만/앞으로 모두 중 선택 범위를 묻고, 이미 확정된 과거 거래가 조용히 바뀌지 않음.</div></div></div>
+    <div class="item" data-id="L09-05"><input type="checkbox"><div><div class="t">고정비 삭제 후 생성 예정 거래</div><div class="x"><b>행동</b>: 고정비 일정 삭제 시도.<br><span class="pass">통과</span>: 일정만 삭제/이미 생성된 거래도 삭제 범위를 명확히 구분. 과거 확정 거래·잔액은 사용자 확인 없이 제거되지 않음.</div></div></div>
+    <div class="item" data-id="L09-06"><input type="checkbox"><div><div class="t">말일 반복: 31일 없는 달·윤년</div><div class="x"><b>행동</b>: 반복일을 29/30/31일로 설정 가능한 범위에서 다음 2~3월 미리보기.<br><span class="pass">통과</span>: 존재하지 않는 날짜의 처리 규칙이 일관되고 중복 생성 없음. 2월 말일 처리 결과를 메모.</div></div></div>
+  </section>
+
+  <section class="policy">
+    <h2>10. 기간 경계·가계부 시작일·시간 <span class="time">약 25분</span></h2>
+    <div class="item" data-id="L10-01"><input type="checkbox"><div><div class="t">가계부 시작일 설정 경로 <span class="bug">🔴 회귀</span></div><div class="x"><b>행동</b>: 가계부/설정에서 월 시작일을 25일로 변경.<br><span class="pass">통과</span>: 설정 경로가 존재하고 적용 기간 예시가 보임. 8월 가계부가 7/25~8/24처럼 표시되는 기준인지 실제 화면 캡처.</div></div></div>
+    <div class="item" data-id="L10-02"><input type="checkbox"><div><div class="t">시작일 25일의 4개 화면 일치</div><div class="x"><b>행동</b>: 24일·25일에 각 1,000원 거래 후 홈·가계부 달력·통계·월간리포트 확인.<br><span class="pass">통과</span>: 네 화면이 같은 기간 경계로 나누고 합계 동일. 한 화면만 달력월 기준이면 실패.</div></div></div>
+    <div class="item" data-id="L10-03"><input type="checkbox"><div><div class="t">시작일 변경 후 기존 거래 재배치</div><div class="x"><b>행동</b>: 시작일 1일→25일→1일로 왕복.<br><span class="pass">통과</span>: 기존 거래 날짜는 바뀌지 않고 표시 기간·합계만 재계산. 거래 중복/누락 없이 원래 합계 복원.</div></div></div>
+    <div class="item" data-id="L10-04"><input type="checkbox"><div><div class="t">월말 23:59와 다음달 00:00</div><div class="x"><b>행동</b>: 두 시각의 테스트 거래를 생성하거나 날짜/시간 수정.<br><span class="pass">통과</span>: 각각 올바른 날·기간에 들어가며 시간대 변환으로 전날/다음날로 밀리지 않음.</div></div></div>
+    <div class="item" data-id="L10-05"><input type="checkbox"><div><div class="t">두 기기 시간대가 다를 때 같은 거래</div><div class="x"><b>행동</b>: 가능하면 B의 시간대를 임시 변경 후 A가 만든 자정 근처 거래 확인.<br><span class="pass">통과</span>: 가계부의 거래일 기준이 일관되며 동일 거래가 기기마다 다른 날짜·월 합계로 보이지 않음.</div></div></div>
+    <div class="item" data-id="L10-06"><input type="checkbox"><div><div class="t">윤년·연말연초 경계</div><div class="x"><b>행동</b>: 2/28·2/29 또는 12/31·1/1 날짜 거래를 열고 월 이동.<br><span class="pass">통과</span>: 유효한 날짜만 선택 가능하고 연도·월 제목·합계가 정확. 전년도 거래가 올해 합계에 섞이지 않음.</div></div></div>
+  </section>
+
+  <section class="danger">
+    <h2>11. 오류·오프라인·대량 데이터·개인정보 <span class="time">약 35분</span></h2>
+    <div class="item" data-id="L11-01"><input type="checkbox"><div><div class="t">저장 직전 인터넷 끊기</div><div class="x"><b>행동</b>: 입력 완료→비행기모드→저장→재연결.<br><span class="pass">통과</span>: 성공/대기/실패 상태를 명확히 구분. 재시도 후 1건만 생성되고 잔액도 1회 반영.</div></div></div>
+    <div class="item" data-id="L11-02"><input type="checkbox"><div><div class="t">수정·삭제 직전 인터넷 끊기</div><div class="x"><b>행동</b>: 각각 저장 직전에 연결을 끊고 앱 재실행.<br><span class="pass">통과</span>: 서버에 반영 안 됐는데 화면만 성공한 것처럼 남지 않음. 재연결 후 목록·상세·잔액이 동일한 최종 상태.</div></div></div>
+    <div class="item" data-id="L11-03"><input type="checkbox"><div><div class="t">세션 만료 상태에서 저장</div><div class="x"><b>행동</b>: 장시간 후 또는 테스트 환경에서 로그아웃된 상태로 거래 저장 시도.<br><span class="pass">통과</span>: 로그인 필요 안내 후 작성 내용 보호. 재로그인 뒤 사용자가 확인해 1회 저장 가능.</div></div></div>
+    <div class="item" data-id="L11-04"><input type="checkbox"><div><div class="t">거래 100건 이상인 날짜 스크롤</div><div class="x"><b>행동</b>: 데이터가 많은 계정/월에서 빠르게 끝까지 스크롤·날짜 이동.<br><span class="pass">통과</span>: 3초 이상 멈춤·중복 행·순서 변경·일부 미표시 없음. 페이지 추가 로딩 후 합계와 총건수 일치.</div></div></div>
+    <div class="item" data-id="L11-05"><input type="checkbox"><div><div class="t">저장 직후 앱 강제종료</div><div class="x"><b>행동</b>: 저장 버튼 직후 즉시 앱 종료→재실행.<br><span class="pass">통과</span>: 거래가 0건 또는 1건 중 실제 처리 결과로 일관되며, 2건 중복/잔액만 변동하는 반쪽 저장 없음.</div></div></div>
+    <div class="item" data-id="L11-06"><input type="checkbox"><div><div class="t">개인명·알림 원문 노출 최소화</div><div class="x"><b>행동</b>: 테스트용 개인명이 포함된 입금/이체를 자동수집한 뒤 가계부 목록·상세·공동 사용자 화면 확인.<br><span class="pass">통과</span>: 필요한 사용자 화면 외에 과도한 원문이 노출되지 않고 공동 구성원에게 보여지는 범위가 정책과 일치. 실제 이름은 캡처·메모에 남기지 않음.</div></div></div>
+    <div class="item" data-id="L11-07"><input type="checkbox"><div><div class="t">접근성: 글자 확대·긴 자산명</div><div class="x"><b>행동</b>: 시스템 글자 크기를 크게 하고 긴 카테고리/자산명 거래 열기.<br><span class="pass">통과</span>: 금액·저장·삭제 버튼이 가려지지 않고 이름은 줄바꿈/말줄임 처리. 상태를 색만으로 구분하지 않음.</div></div></div>
+    <div class="item" data-id="L11-08"><input type="checkbox"><div><div class="t">최종 숫자 대사</div><div class="x"><b>행동</b>: 점검용 거래를 표로 합산해 가계부 월 합계·각 자산 잔액·두 기기 숫자와 대조.<br><span class="pass">통과</span>: 지출·수입·저축·원금상환·이체가 정책에 맞게 구분되고 모든 숫자가 수기로 계산한 값과 일치. 하나라도 다르면 관련 항목 ❌.</div></div></div>
+  </section>
+
+  <div class="legacy" style="display:none">
+
+  <!-- 세션 0 -->
+  <section>
+    <h2>0. 쟁점 재현 — 코드에서 찾은 문제 확인 <span class="time">⏱ 15분 · 오늘 꼭</span></h2>
+    <div class="why">코덱스 교차검증에서 확인된 문제 4건. 실기기에서 재현되면 캡처해서 개발자에게 그대로 전달합니다.</div>
+
+    <div class="item" data-id="s0-1"><input type="checkbox"><div><div class="t">대출 상환 초안을 그대로 확인하면 원금이 잘못 줄어드는지 <span class="bug">🐛 재현예상</span></div>
+      <div class="x">부채 계좌 하나를 <b>만기일시 상환 · 잔액 100만원 · 연 12% · 상환일=오늘</b>로 등록 → 미확인에 "○○ 상환" 이체(약 1만원=이자)가 생기면 <b>그대로 확인</b>.<br>
+      <span class="pass">정상이라면</span>: 원금 100만원 유지 + 이자 1만원이 지출로 기록.<br>
+      <b>버그 증거</b>: 잔존원금이 99만원으로 줄고, 이자 지출이 어디에도 없음 → 화면 캡처</div></div></div>
+
+    <div class="item" data-id="s0-2"><input type="checkbox"><div><div class="t">카테고리 "병합" 버튼이 앱에 있는지 <span class="bug">🐛 없을 것</span></div>
+      <div class="x">카테고리 관리 → 아무 카테고리 편집/길게 누르기 → <b>병합 메뉴를 찾기</b>. 서버 기능은 완성됐는데 앱 버튼이 없는 상태 — 없으면 "없음 확인"으로 체크</div></div></div>
+
+    <div class="item" data-id="s0-3"><input type="checkbox"><div><div class="t">같은 가맹점 일괄 반영 제안이 뜨는지 <span class="bug">🐛 없을 것</span></div>
+      <div class="x">미확인(알림 파싱)에 같은 가맹점 2건 이상 만들기 → 1건의 카테고리를 바꾸면 <b>"같은 가맹점 N건에도 적용할까요?"</b> 제안이 떠야 함 — 안 뜨면 캡처</div></div></div>
+
+    <div class="item" data-id="s0-4"><input type="checkbox"><div><div class="t">"전체 저장"이 애매한 건까지 같이 저장해버리는지 <span class="bug">🐛 재현예상</span></div>
+      <div class="x">미확인 4건 중 1건을 <b>카테고리 미지정</b>으로 두고 → 전체 저장.<br><span class="pass">정상이라면</span>: 미지정 1건은 남고 3건만 저장 + "1건은 확인이 필요해요".<br><b>버그 증거</b>: 4건 전부 저장됨</div></div></div>
+  </section>
+
+  <!-- 세션 0.5 — 260804 실검수 발견 -->
+  <section style="border-color:#FCA5A5;">
+    <h2>0.5 🔴 260804 실검수 발견 <span class="time">⏱ 재확인용</span></h2>
+    <div class="why">사장님이 실기기에서 직접 찾은 것들. <b>엑셀 4건(x-1~4)은 코드에서 원인까지 확인 완료</b>, <b>기록·통계 2건(x-6·x-7)은 원인 조사 예정</b>. 개발자 수정 후 이 항목들로 재확인합니다. 지금은 ❌가 정상입니다.</div>
+
+    <div class="item" data-id="x-1"><input type="checkbox"><div><div class="t">엑셀로 가져온 내역이 미확인이 아니라 <b>바로 확정 저장</b>됨 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>원인</b>: 가져오기 저장 코드가 모든 건을 <code>is_draft=FALSE, confidence=1.0</code>(=확정)으로 넣음 — 미확인으로 갈 경로 자체가 없음.<br>
+      <span class="pass">고쳐지면</span>: 가져온 내역이 전부 미확인에 뜨고, 확인해야 잔액·통계에 반영</div></div></div>
+
+    <div class="item" data-id="x-2"><input type="checkbox"><div><div class="t">미확인 목록에서 <b>카테고리 변경이 안 눌림</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>원인 추정</b>: 카테고리 칩을 눌러 시트는 열리지만 선택이 저장되지 않음(전송 실패를 조용히 삼키는 경로 있음).<br>
+      <b>재확인(260804)</b>: 변경을 누르면 <b>대분류 목록은 뜨는데 항목을 눌러도 선택 자체가 되지 않음</b> — 시트만 열리고 탭이 먹지 않는 상태. 반면 <b>기록에 저장된 내역에는 카테고리가 자동 지정돼 있음</b>(= 추천은 도는데 사용자가 바꿀 수단이 없음).<br>
+      <span class="pass">고쳐지면</span>: 미확인 목록에서 바로 카테고리를 바꾸고, 실패 시 안내가 뜸</div></div></div>
+
+    <div class="item" data-id="x-3"><input type="checkbox"><div><div class="t">카테고리가 <b>대분류까지만</b> 선택됨 (소분류 없음) <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>원인</b>: 미확인 화면은 <code>parentId == null</code>인 대분류만 목록에 넣고, 상세 화면은 소분류 구분 없이 한 줄 드롭다운. 일반 입력화면에만 2단(대분류→소분류) 로직이 있음.<br>
+      <span class="pass">고쳐지면</span>: 세 화면 모두 대분류 선택 후 소분류까지 선택 가능</div></div></div>
+
+    <div class="item" data-id="x-4"><input type="checkbox"><div><div class="t">미확인 → 상세 화면 <b>양식이 일반 입력화면과 다름</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>원인</b>: 상세는 별도 화면(590줄)이고 일반 입력은 다른 화면(3272줄) — 아예 다른 코드라 항목·순서·입력방식이 다름.<br>
+      <span class="pass">고쳐지면</span>: 미확인에서 들어가도 평소 입력하던 화면과 같은 양식·같은 순서</div></div></div>
+
+    <div class="item" data-id="x-5"><input type="checkbox"><div><div class="t">엑셀 가져오기 자체는 성공 <span class="chk">🔍 확인됨</span></div>
+      <div class="x">파일 업로드·건수 반영까지는 정상 동작 확인(260804) — ✅로 두시면 됩니다</div></div></div>
+
+    <div class="item" data-id="x-6"><input type="checkbox"><div><div class="t">기록 목록에 <b>일부 내역이 안 보임</b> — 검색하면 나옴 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 기록 화면 목록에 있어야 할 내역이 보이지 않음. 그런데 <b>상단 검색으로 찾으면 그 내역이 정상적으로 나옴</b> → 데이터는 저장돼 있는데 목록 조회에서만 빠지는 것.<br>
+      <b>위험</b>: 사용자는 없는 기록으로 알고 다시 입력 → 중복. 목록 합계도 실제와 달라짐.<br>
+      <span class="pass">고쳐지면</span>: 검색 없이도 모든 내역이 목록에 보임 (검색 결과와 목록의 건수가 같아야 함)</div></div></div>
+
+    <div class="item" data-id="x-7"><input type="checkbox"><div><div class="t">삭제해도 <b>통계에 반영되지 않는 경우</b>가 있음 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 같은 "삭제"인데 결과가 다름.<br>
+      · 검색해서 찾은 내역 삭제 → 통계에 반영됨 <span class="pass">(정상)</span><br>
+      · 검색 없이 목록에 보이던 내역 삭제 → <b>통계에 반영 안 됨</b> <span style="color:var(--no);font-weight:700;">(비정상)</span><br>
+      <b>위험</b>: 지운 돈이 통계에 계속 남아 <b>월 지출·수입 금액이 실제와 어긋남</b>. 잔액까지 틀어질 수 있음.<br>
+      <b>메모</b>: x-6과 한 묶음일 가능성 — 목록과 검색이 서로 다른 경로를 타는 것으로 보임(검색 쪽만 원장 처리를 제대로 함).</div></div></div>
+
+    <div class="item" data-id="x-8"><input type="checkbox"><div><div class="t">미확인 <b>전체 확정을 눌렀는데 기록에 안 보임</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 미확인에서 전체 확정 → 확정 처리는 된 것 같은데 <b>기록 목록에서 그 내역이 보이지 않음</b>. 저장은 됐는데도 <b>통계에도 반영되지 않음</b>.<br>
+      <b>메모</b>: x-6(목록 누락)·x-7(삭제 통계 미반영)과 <b>같은 뿌리로 보임</b> — 기록 목록 조회와 원장(잔액·통계) 반영이 특정 경로에서 통째로 빠짐.<br>
+      <span class="pass">고쳐지면</span>: 확정 즉시 기록 목록에 뜨고, 같은 금액이 통계·잔액에 반영됨</div></div></div>
+
+    <div class="item" data-id="x-9"><input type="checkbox"><div><div class="t">엑셀 가져오기 미리보기가 <b>50건까지만 보임</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 가져오기 화면에 <b>체크박스 목록이 50건만 표시</b>되고 나머지 건은 아예 보이지 않은 채 "가져올지" 여부만 물어봄. 사용자가 51번째부터는 확인·선택할 수 없음.<br>
+      <span class="pass">고쳐지면</span>: 전체 건수가 보이고(스크롤·페이지), 몇 건 중 몇 건을 선택했는지 표시됨. 최소한 <b>"OO건 중 50건만 표시 중"</b>이라고 알려야 함</div></div></div>
+
+    <div class="item" data-id="x-10"><input type="checkbox"><div><div class="t">화면이 <b>바로 갱신되지 않음</b> — 다른 화면 갔다 와야 반영 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 무엇을 누르거나 저장해도 그 화면에 즉시 나타나지 않고, <b>다른 화면에 갔다가 돌아와야</b> 반영돼 있음.<br>
+      <b>위험</b>: 사용자는 저장이 안 된 줄 알고 <b>다시 누름 → 중복 기록</b>.<br>
+      <b>메모</b>: 이전에 드린 "화면 수정 목록 ③ 등록 후 즉시 표시"와 <b>같은 문제가 그대로 남은 것</b>(고정비·할부에서 처음 보고). 개별 화면이 아니라 <b>저장 후 목록 갱신 규칙 자체</b>를 손봐야 함.<br>
+      <span class="pass">고쳐지면</span>: 저장·수정·삭제 직후 그 화면에서 바로 보임</div></div></div>
+
+    <div class="item" data-id="x-11"><input type="checkbox"><div><div class="t">내역 저장 후 <b>팝업창이 닫히지 않음</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: "저장하기"를 누르면 저장은 되는데 <b>팝업이 그대로 남아 있음</b>.<br>
+      <b>위험</b>: 저장이 안 된 줄 알고 한 번 더 누름 → <b>같은 내역이 두 번 저장</b>. x-10과 겹치면 사용자는 확인할 방법도 없음.<br>
+      <span class="pass">고쳐지면</span>: 저장 성공 시 팝업이 닫히고 목록에 즉시 반영. 실패 시에는 팝업이 남고 이유가 표시됨</div></div></div>
+
+    <div class="item" data-id="x-12"><input type="checkbox"><div><div class="t">저축목표 <b>이번 달 금액 수정이 안 됨</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 저축목표의 이번 달 금액을 고치려 해도 수정되지 않음.<br>
+      <b>메모</b>: 자산개편 v4 STEP 3(저축목표 재편)·E-01(목적통장) 범위 — 목표 자체는 만들어졌는데 <b>월별 금액 수정 경로</b>가 빠진 것으로 보임.<br>
+      <span class="pass">고쳐지면</span>: 이번 달 목표 금액을 바꾸면 저장되고 달성률·진행액이 새 금액 기준으로 다시 계산됨</div></div></div>
+
+    <div class="item" data-id="x-13"><input type="checkbox"><div><div class="t">가족계정에서 새로고침하면 <b>온보딩 화면이 계속 뜸</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 가족계정 상태에서 새로고침할 때마다 <b>처음 가입했을 때 뜨는 온보딩</b>이 반복해서 표시됨.<br>
+      <b>위험</b>: 온보딩에서 카테고리 프리셋·초기 설정을 다시 태우면 <b>기존 데이터와 꼬일 수 있음</b>(중복 카테고리 생성 등). 실사용자가 보면 "가입이 안 됐나" 하고 이탈.<br>
+      <b>메모</b>: I-01 가족 가계부의 <b>소유권 구조 문제(§F-④)와 연결 가능성</b> — 온보딩 완료 여부를 개인 기준으로만 보고 있어, 가족 범위로 조회하면 "처음 사용자"로 판정되는 것으로 보임.<br>
+      <span class="pass">고쳐지면</span>: 한 번 완료한 온보딩은 새로고침·재로그인·가족 전환 어느 경우에도 다시 뜨지 않음</div></div></div>
+
+    <div class="item" data-id="x-14"><input type="checkbox"><div><div class="t">내역 입력 시 <b>첨부한 이미지가 사라짐</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 내역 입력에서 사진을 첨부했는데 저장 후 사라짐.<br>
+      <b>메모</b>: F-02(거래 사진 5장, mig 207) 범위. <b>x-11(저장 후 팝업 안 닫힘)과 같은 저장 경로</b>일 수 있음 — 업로드가 끝나기 전에 저장이 진행되거나, 실패를 조용히 삼키는 구조로 보임.<br>
+      <span class="pass">고쳐지면</span>: 첨부한 사진이 저장 후에도 남고, 상세에서 다시 열림. 업로드 실패 시 안내가 뜸</div></div></div>
+
+    <div class="item" data-id="x-15"><input type="checkbox"><div><div class="t">설정 <b>"내 자동분류 기억"에 아무것도 없음</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 설정 → 내 자동분류 기억 화면이 비어 있음.<br>
+      <b>확인한 것</b>: 화면·API·저장 테이블은 <b>같은 곳을 보고 있어 연결 문제는 아님</b>(<code>/v2/me/classification-memory</code> ↔ <code>personal_merchant_rules</code>). 즉 <b>학습이 실제로 쌓이지 않고 있다</b>는 뜻.<br>
+      <b>추정</b>: <b>x-2(카테고리 변경 자체가 안 됨)의 결과</b> — 사용자가 카테고리를 바꾸는 행위가 실패하니 학습할 거리가 안 생김. x-2를 고치면 같이 풀릴 가능성.<br>
+      <span class="pass">고쳐지면</span>: 카테고리를 바꾼 가맹점이 목록에 쌓이고, 같은 가맹점 재입력 시 그 선택이 먼저 추천됨</div></div></div>
+
+    <div class="item" data-id="x-16"><input type="checkbox"><div><div class="t">지출 통계가 <b>어떤 달은 나오고 어떤 달은 안 나옴</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: 8월에 내역이 있는데 지출 통계에 아무것도 표시되지 않음. 달에 따라 나오기도 하고 안 나오기도 함.<br>
+      <b>위험</b>: <b>가계부의 핵심 숫자가 통째로 비어 보임</b> — 사용자가 가장 먼저 이탈하는 지점.<br>
+      <b>메모</b>: x-6(목록 누락)·x-7(삭제 통계)·x-8(전체확정 미반영)과 <b>같은 뿌리로 보임</b>. 월 경계 계산(<code>ledger_ym</code>, 시작일 s1-4)이나 확정·삭제 시 집계 갱신 중 한쪽이 빠진 것으로 추정.<br>
+      <span class="pass">고쳐지면</span>: 내역이 있는 모든 달의 통계가 목록 합계와 일치</div></div></div>
+
+    <div class="item" data-id="x-17"><input type="checkbox"><div><div class="t">이름 변경으로 <b>같은 이름 대분류가 2개</b>가 됨 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: "대중교통" 대분류를 "교통"으로 바꿨는데, 기존 "교통" 대분류가 있는데도 합쳐지지 않고 <b>"교통"이 2개</b>가 됨.<br>
+      <b>우리 확정 규칙 위반</b>: 동명 7규칙 — <b>같은 이름이 되면 하나로 합쳐지고, 겹치는 소분류도 합친다</b>(C-02·C-03). 지금은 이름 변경 경로에 <b>동명 검사가 아예 없음</b>. 병합 API는 서버에만 있고 앱에 연결돼 있지 않음(s0-2).<br>
+      <b>위험</b>: 같은 이름 카테고리가 늘어나면 통계가 쪼개지고 되돌리기 어려움.<br>
+      <span class="pass">고쳐지면</span>: 이름이 겹치면 "기존 '교통'과 합칠까요?" 안내 후 하나로 병합(내역·소분류 이동 포함)</div></div></div>
+
+    <div class="item" data-id="x-18"><input type="checkbox"><div><div class="t">AI 채팅이 <b>개별 대분류 내역 분석을 못함</b> <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>증상</b>: "카페 지출 보여줘"처럼 <b>특정 대분류를 지목한 질문에 답을 못함</b>. 이전 지적 후에도 그대로.<br>
+      <b>메모</b>: 인텐트 전수감사(260713)에서 찾은 <b>P0 힌트 버그(태그 37종 무력화)</b>와 같은 계열일 수 있음. x-16(통계 누락)이 원인이면 AI가 볼 데이터 자체가 비어 있는 것이므로 <b>x-16을 먼저 고친 뒤 재확인</b>이 맞음.<br>
+      <span class="pass">고쳐지면</span>: 대분류·소분류를 지목한 질문에 금액·건수·기간이 담긴 답이 나옴</div></div></div>
+  </section>
+
+  <!-- 세션 0.6 — 자동분류 v2 미적용 -->
+  <section style="border-color:#FCA5A5;">
+    <h2>0.6 🔴 자동분류 v2가 실제로 안 쓰이고 있음 <span class="time">⏱ 재확인용</span></h2>
+    <div class="why"><b>시드(사전)는 정상입니다</b> — 무신사 = 의류(1순위)+신발/가방(2순위)로 제대로 들어가 있고, 동명의 유흥주점은 충돌로 분리 보존돼 있습니다. 문제는 <b>데이터가 아니라 "연결"</b>: 사용자가 실제로 쓰는 경로에서 v2 엔진이 호출되지 않습니다.</div>
+
+    <div class="item" data-id="x-A"><input type="checkbox"><div><div class="t">거래 직접입력이 <b>v2를 아예 안 탐</b> <span class="bug">🐛 원인 확정</span></div>
+      <div class="x"><b>증상</b>: 결제처에 "무신사" 입력 → <b>주류/술자리</b> 추천 (기대: 의류)<br>
+      <b>원인(코드 확인)</b>: 직접입력은 <code>transaction_handler.go:464 → ClassifyMerchant() → classify()</code>로 가는데 이 경로에 <b>v2 호출이 없음</b>. v2(<code>p.V2.Decide</code>)는 <b>알림 파싱 2곳(237·425행)과 엑셀 커밋</b>에만 연결돼 있음 — <b>제가 코드로 교차 확인했습니다.</b><br>
+      <b>수정 요청</b>: <code>ClassifyMerchant()</code>도 v2를 타게 하고, <b>v2가 빠진 진입점을 전수 점검</b>(OCR·복붙·반복거래·고정비·할부 등).<br>
+      <span class="pass">고쳐지면</span>: 어느 경로로 입력해도 무신사 → 의류</div></div></div>
+
+    <div class="item" data-id="x-B"><input type="checkbox"><div><div class="t">엑셀 <b>미리보기에 자동분류 결과가 없음</b> <span class="bug">🐛 원인 확정</span></div>
+      <div class="x"><b>증상</b>: 가져오기 미리보기는 계좌만 추천하고 <b>카테고리 분류를 하지 않음</b>(저장 시점에만 분류 실행).<br>
+      <b>왜 문제인가</b>: 엑셀은 <b>한 번에 수백 건</b>이라, 저장한 뒤 틀린 것을 찾아 고치는 건 사실상 불가능. 미리보기에서 봐야 함.<br>
+      <span class="pass">고쳐지면</span>: 미리보기에 분류 결과가 함께 보이고, 그 자리에서 바꿀 수 있음</div></div></div>
+
+    <div class="item" data-id="x-C"><input type="checkbox"><div><div class="t">엑셀로 저장한 뒤에도 <b>무신사가 술집</b> <span class="bug">🐛 원인 조사 중</span></div>
+      <div class="x"><b>증상</b>: 이 경로는 코드상 v2를 부르는데도 결과가 주류/술자리.<br>
+      <b>원인 후보</b> ①마이그레이션 미적용 ②<b>v2가 통계 후보(술집)를 브랜드 후보(의류)보다 앞세움</b> ③저장 후 다른 경로가 덮어씀 ④<b>의류·신발 분류가 사장님 카테고리에 연결되지 않아 후보에서 통째로 빠지고 술집만 남음</b><br>
+      <b>제가 코드에서 확인한 것(②·④ 근거)</b>: 통계 후보를 고르는 코드에 <b>정본 §4의 채택 규칙이 구현돼 있지 않습니다</b> — "순도 80% 이상 <b>그리고 충돌 없음</b>만 후보, 애매하면 제외"인데 순도·충돌·관측수를 전혀 안 봅니다(무신사 술집은 <b>관측 2건</b>). 게다가 데이터에 "후보일 뿐"(<code>is_candidate_only</code>) 표시가 있는데 <b>코드가 이 값을 읽지도 않습니다</b>. 또 2순위를 고를 때 <b>충돌 후보를 우선</b>하게 돼 있어, 정당한 2순위(신발/가방)를 밀어내고 술집이 올라옵니다. 그리고 분류가 사용자 카테고리에 연결되지 않으면 그 후보는 <b>사용자에게서 제거</b>되므로, 의류·신발 연결이 없으면 술집만 남습니다.<br>
+      <b>개발자 회신 요청</b>: ①마이그레이션 162·163·164·165·197·198 적용 여부 ②<code>app_settings</code>의 v2/shadow/ai 플래그 현재 값 ③<code>merchant_aliases</code>·<code>merchant_category_rules</code>의 무신사 행 status가 active인지 ④"무신사" 입력 시 v2 결정 로그(exit_stage·후보·source·strength) ⑤저장된 거래의 <code>classification_state</code>·<code>classification_engine_version</code> ⑥<b><code>user_category_group_links</code>에 7-1(의류)·7-2(신발/가방) 행이 있는지</b></div></div></div>
+
+    <div class="item" data-id="x-D"><input type="checkbox"><div><div class="t">같이 확인할 브랜드 7종 <span class="chk">🔍 확인</span></div>
+      <div class="x">각각 입력해 보고 <b>하나라도 틀리면 ❌</b>로 두고 어떤 게 틀렸는지 메모해 주세요.<br>
+      <b>맞아야 하는 것</b>: 젠틀몬스터→안경 · 모던하우스→가구 · 오늘의집→온라인쇼핑 · 롭스→화장품(예전엔 수입으로 갔음)<br>
+      <b>걸리면 안 되는 것</b>(브랜드로 오인하면 실패): 오늘의집<b>밥</b> · 병원<b>장이발소</b></div></div></div>
+  </section>
+
+  <!-- 세션 1 -->
+  <section>
+    <h2>1. 돈 계산 — 잔액이 틀어지면 안 되는 것 <span class="time">⏱ 35분 · 오늘 꼭</span></h2>
+    <div class="why">이번 배포의 최대 변경(휴지통 구조 + 일괄처리 + 자산 개편). 숫자를 메모해 두고 전·후를 대조하세요.</div>
+
+    <div class="item" data-id="s1-1"><input type="checkbox"><div><div class="t">내역 3건 선택 삭제 → 잔액 즉시 복원 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>260804 사장님</b>: <b>x-7과 같은 건</b> — 목록에 보이던 내역을 삭제하면 통계에 반영되지 않음(검색으로 찾아 삭제하면 반영됨).<br>
+      <span class="pass">고쳐지면</span>: 삭제 경로와 무관하게 잔액이 합계만큼 되돌아오고 통계도 같이 줄어듦</div></div></div>
+
+    <div class="item" data-id="s1-2"><input type="checkbox"><div><div class="t">휴지통에서 1건 복구 → 잔액 다시 차감 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>260804 사장님</b>: <b>앱 기능에서 휴지통을 찾을 수 없음</b> — 진입 경로 자체가 안 보임. 서버·DB는 완성돼 있으나(mig 214) 화면 연결이 빠진 것으로 보임 → 개발자에게 진입 위치 확인 요청.<br>
+      <span class="pass">고쳐지면</span>: 휴지통에 삭제한 내역이 보이고 "30일 후 삭제" 안내 → 복구 시 <b>내역 복귀 + 잔액 재차감</b></div></div></div>
+
+    <div class="item" data-id="s1-3"><input type="checkbox"><div><div class="t">미확인 5건 "전체 확정" → 잔액이 합계만큼 한 번에 반영 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>260804 사장님</b>: <b>x-8과 같은 건</b> — 전체 확정을 눌러도 기록에 보이지 않고 통계에도 반영 안 됨.<br>
+      <span class="pass">고쳐지면</span>: 확정 즉시 기록에 뜨고 잔액 변동 = 5건 합계. 앱 강제종료 후 재실행해도 중복 반영 없어야 함</div></div></div>
+
+    <div class="item" data-id="s1-4"><input type="checkbox"><div><div class="t">월 시작일 25일로 바꾸면 4화면이 같은 기간을 보여주는지 <span class="bug">🐛 확인됨</span></div>
+      <div class="x"><b>260804 사장님</b>: <b>설정에서 가계부 시작일 변경을 찾을 수 없음</b>. 서버는 완성(mig 217 <code>ledger_ym</code>)이고 <b>4월 원기획에도 있던 항목</b>(DB스키마 <code>budget_start_day</code>) → 설정 화면 노출 요청.<br>
+      <span class="pass">고쳐지면</span>: 설정에서 시작일 25일로 변경 → <b>홈·달력·통계·월간리포트</b>가 전부 "7/25~8/24" 기준</div></div></div>
+
+    <div class="item" data-id="s1-5"><input type="checkbox"><div><div class="t">총자산이 3화면에서 같은 숫자인지 <span class="chk">🔍 확인</span></div>
+      <div class="x"><b>자산 탭 총자산 = 홈 요약 = 통계(자산)</b> 일치 + 가용자산 = 총자산 − 부동산 − 연금</div></div></div>
+
+    <div class="item" data-id="s1-6"><input type="checkbox"><div><div class="t">목적통장 만들 때 시작잔액이 그대로 들어가는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">시작잔액 5만원으로 생성 → 생성 직후 잔액 5만원 (예전엔 0원으로 생기던 버그)</div></div></div>
+
+    <div class="item" data-id="s1-7"><input type="checkbox"><div><div class="t">외화 계좌 표시 — 목록은 원화 환산, 상세는 원본 <span class="chk">🔍 확인</span></div>
+      <div class="x">USD 계좌에 $100 → 목록: 원화 큰 글씨 + $100 작게 / 상세: $100 중심. 환율 출처 표시</div></div></div>
+
+    <div class="item" data-id="s1-8"><input type="checkbox"><div><div class="t">저축목표 새로 만들기 — 기존 잔액이 멋대로 포함되지 않는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">잔액 50만원 통장에 저축목표 생성 → <b>시작 진행액을 0으로 할지 / 현재 잔액을 포함할지 선택지가 있고, 선택대로 반영</b>되는지. 물어보지 않고 50만원이 전액 포함돼 시작하면 캡처</div></div></div>
+
+    <div class="item" data-id="s1-9"><input type="checkbox"><div><div class="t">저축목표의 연결 통장 변경 → 진행액 재계산 <span class="chk">🔍 확인</span></div>
+      <div class="x">목표의 연결 통장을 다른 통장으로 바꾸기 → <b>진행액·달성률이 새 통장 기준으로 다시 계산</b>되는지 (이전 통장 금액이 그대로 남아 있으면 실패)</div></div></div>
+  </section>
+
+  <!-- 세션 2 -->
+  <section>
+    <h2>2. 가족 공동 가계부 — 폰 2대 필요 <span class="time">⏱ 30분 · 이번 주</span></h2>
+    <div class="why">⚠️ 구조 쟁점 확인됨: 명세는 "기록이 가계부(household) 소유 — 누가 나가도 공동 장부는 유지"인데, 구현은 "기록이 개인 소유 — 나가면 따라감". <b>소유권 결정 전 초대 기능은 사용자에게 열지 않습니다.</b> 아래는 테스트 계정 2개로 현 구현의 실동작을 확인하는 용도.</div>
+
+    <div class="item" data-id="s2-1"><input type="checkbox"><div><div class="t">초대 → 수락 → 한 가계부로 합쳐짐 <span class="chk">🔍 확인</span></div>
+      <div class="x">A폰에서 초대 코드/링크 → B폰 수락 → 양쪽 설정에 구성원 2명</div></div></div>
+
+    <div class="item" data-id="s2-2"><input type="checkbox"><div><div class="t">상대가 적은 내역이 내 폰에 작성자 표시와 함께 보이는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">B폰에서 지출 입력 → A폰 목록에 뜨고 작성자(이름)가 구분됨</div></div></div>
+
+    <div class="item" data-id="s2-3"><input type="checkbox"><div><div class="t">같은 내역을 동시에 고치면 충돌 안내가 뜨는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">같은 내역을 양쪽에서 수정화면에 띄우고 → A 저장 → B 저장 → B에 <b>"다른 기기에서 먼저 수정됨"</b> 다이얼로그(덮어쓰기/새로고침 선택)</div></div></div>
+
+    <div class="item" data-id="s2-4"><input type="checkbox"><div><div class="t">나가기 후 — 공동 장부가 유지되는지 <span class="bug">🐛 재현예상</span></div>
+      <div class="x">B폰 나가기 → A폰(남은 가족) 화면 확인.<br>
+      <span class="pass">명세 기준 정상</span>: B가 공동 기간에 적은 기록은 <b>가족 장부에 그대로 남고</b>(작성자 표시만), 나간 B는 더 이상 공동 데이터를 볼 수 없어야 함.<br>
+      <b>버그 증거</b>: B의 기록이 A 화면에서 사라지고 합계·잔액·통계가 갑자기 출렁임 → 전후 캡처 (현 구현은 사라질 것으로 예상 — 구조 결정 근거로 사용)</div></div></div>
+  </section>
+
+  <!-- 세션 3 -->
+  <section>
+    <h2>3. 자동 입력 — 분류·알림·학습 <span class="time">⏱ 25분 · 이번 주</span></h2>
+
+    <div class="item" data-id="s3-1"><input type="checkbox"><div><div class="t">같은 가맹점 3번째 입력에 "마지막 선택"이 추천되는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">"스타벅스" 수동 입력 → 카테고리를 카페→간식으로 바꿔 저장 ×2회 → <b>3번째 입력 때 간식이 먼저 추천</b>되면 학습 배선 성공 (이번에 고친 A-03)</div></div></div>
+
+    <div class="item" data-id="s3-2"><input type="checkbox"><div><div class="t">결제 알림 → 미확인 생성 → 금액·가맹점 정확 <span class="chk">🔍 확인</span></div>
+      <div class="x">실카드 소액결제 1건 → 알림에서 미확인 생성, 금액/가맹점/일시 일치</div></div></div>
+
+    <div class="item" data-id="s3-3"><input type="checkbox"><div><div class="t">미확인 알림이 하루 1번 묶음으로만 오는지 <span class="chk">🔍 아직 미테스트(260804)</span></div>
+      <div class="x">미확인 여러 건 쌓아두고 → 다음날 "미확인 N건" <b>1개만</b> 오는지 (건별로 여러 번 오면 실패)</div></div></div>
+
+    <div class="item" data-id="s3-4"><input type="checkbox"><div><div class="t">영수증 사진(OCR) → 미확인 생성 <span class="chk">🔍 확인</span></div>
+      <div class="x">영수증 촬영 업로드 → 금액·가맹점 파싱 확인</div></div></div>
+
+    <div class="item" data-id="s3-5"><input type="checkbox"><div><div class="t">카드 결제 취소 → 원거래 상쇄·잔액 복원 <span class="chk">🔍 확인</span></div>
+      <div class="x">3-2에서 결제한 건을 <b>취소</b> → 취소 알림이 들어왔을 때 <b>지출이 이중으로 쌓이지 않고 원거래와 상쇄</b>되며 잔액·월 지출 합계가 결제 전으로 돌아오는지</div></div></div>
+  </section>
+
+  <!-- 세션 4 -->
+  <section>
+    <h2>4. 신기능 스모크 — 되는지만 빠르게 <span class="time">⏱ 35분 · 이번 주</span></h2>
+
+    <div class="item" data-id="s4-1"><input type="checkbox"><div><div class="t">금융사 엑셀 가져오기 — 비식별 샘플 2종 <span class="chk">🔍 확인</span></div>
+      <div class="x"><b>실물 금융파일 금지</b>(개발서버에 실거래 정보가 남음) — <code>06_마이그레이션/테스트샘플_비식별_260731</code>의 <b>은행 1 + 카드 1 샘플</b> 사용. 업로드 → 열 매핑 확인 → 가져오기 → <b>건수·합계가 expected_results와 일치</b> → 같은 파일 재업로드 시 계좌를 기억하는지</div></div></div>
+
+    <div class="item" data-id="s4-9"><input type="checkbox"><div><div class="t">엑셀 두 번 가져오기 — 중복 후보가 걸러지는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">같은 샘플을 한 번 더 가져오기 → <b>완전 동일 건은 자동 제외(강한 중복), 날짜·금액만 같은 건은 "중복일 수 있어요" 선택지(약한 중복)</b>가 뜨는지 — 전부 그대로 두 번 들어가면 실패</div></div></div>
+
+    <div class="item" data-id="s4-10"><input type="checkbox"><div><div class="t">가져온 지출 1건을 저축(이체)으로 변경 <span class="chk">🔍 확인</span></div>
+      <div class="x">엑셀로 들어온 지출 1건 → 저축/이체로 유형 변경 → <b>지출 통계에서 빠지고 저축 집계·계좌 잔액이 맞게 이동</b>하는지</div></div></div>
+
+    <div class="item" data-id="s4-2"><input type="checkbox"><div><div class="t">카테고리 이름 변경 팝업 문구 <span class="chk">🔍 확인</span></div>
+      <div class="x">이름 변경 시 <b>"'○○'로 저장된 내역 N건도 '△△'으로 표시돼요"</b> + [변경하기] 팝업</div></div></div>
+
+    <div class="item" data-id="s4-3"><input type="checkbox"><div><div class="t">거래 사진 5장 — 6장째는 차단 <span class="chk">🔍 확인</span></div>
+      <div class="x">한 내역에 5장 첨부 OK → 6장째 안내 문구</div></div></div>
+
+    <div class="item" data-id="s4-4"><input type="checkbox"><div><div class="t">월간 리포트 PDF 저장·공유 <span class="chk">🔍 확인</span></div>
+      <div class="x">리포트 → PDF 다운로드/공유(카톡 전송까지). 무료 계정이면 잠금 안내가 맞는지</div></div></div>
+
+    <div class="item" data-id="s4-5"><input type="checkbox"><div><div class="t">이번 달 수입 목표 설정 → 홈 반영 <span class="chk">🔍 확인</span></div>
+      <div class="x">수입 목표 금액 입력 → 진행률 표시 확인</div></div></div>
+
+    <div class="item" data-id="s4-6"><input type="checkbox"><div><div class="t">친구 초대(추천인) 화면 — 보상 문구 캡처만 <span class="chk">🔍 캡처</span></div>
+      <div class="x">개발자가 임의 확정한 보상(심층 채팅권 5회·양쪽·즉시)이 화면에 어떻게 써 있는지 <b>캡처만</b> — 보상값은 아직 미승인이라 승인 전 홍보 금지</div></div></div>
+
+    <div class="item" data-id="s4-7"><input type="checkbox"><div><div class="t">AI 채팅 3문답 — 화면 깨짐 없이 <span class="chk">🔍 확인</span></div>
+      <div class="x">"이번 달 얼마 썼어?" / "지난달보다 어때?" / "카페 지출 보여줘" — 답변 카드·버튼 깨짐 여부</div></div></div>
+
+    <div class="item" data-id="s4-8"><input type="checkbox"><div><div class="t">생애주기 카테고리 프리셋 — 신규 가입 온보딩 <span class="chk">🔍 확인</span></div>
+      <div class="x">테스트 계정 새로 가입 → 생애주기 선택 → 맞는 카테고리 세트로 시작되는지</div></div></div>
+  </section>
+
+  <!-- 세션 5 -->
+  <section>
+    <h2>5. 결제 스모크 <span class="time">⏱ 10분 · 콘솔 열리면</span></h2>
+    <div class="item" data-id="s5-1"><input type="checkbox"><div><div class="t">스토어 테스트 결제 1건 — 가짜 승인이 안 통하는지 <span class="chk">🔍 확인</span></div>
+      <div class="x">Play 비공개 테스트 열리면: 샌드박스 결제 → 구독 활성. (P0-1로 stub 경로를 막았으니 <b>정식 영수증 없이 구독이 켜지는 일이 없어야 함</b>)</div></div></div>
+    <div class="note">G-01(Play 콘솔)·G-02(Toss 계약)가 열리기 전엔 진행 불가 — 보류 상태로 두면 됩니다.</div>
+  </section>
+
+  </div>
+
+  <section>
+    <h2>💬 가계부 탭 종합 메모</h2>
+    <div class="why">앱 버전, 기기 A/B 정보, 시작 잔액, 정책과 화면이 달랐던 점, 못 한 항목과 이유를 적어주세요.</div>
+    <div class="memo show"><textarea id="gmemo" placeholder="예: A=갤럭시 S24/대표, B=아이폰 15/구성원 · L06-05 휴지통 경로를 찾지 못함 · 입력 유형은 지출/수입/이체 3개"></textarea></div>
+  </section>
+
+  <div class="note"><b>이번 표에서 점검하는 핵심</b> — 화면 표시만 보지 않고 ①거래 목록 ②월 합계 ③연결 자산 잔액 ④공동 사용자의 다른 기기를 한 묶음으로 확인합니다. 자동분류·엑셀 가져오기·통계 상세는 각각 별도 점검표에서 이어갑니다.</div>
+
+  <div class="fail"><b>❌ 기록법</b> — 메모에 ①A/B 중 어느 기기 ②직전에 누른 버튼 ③화면에 나온 실제 숫자 ④기대 숫자 ⑤앱 재실행 후에도 같은지 를 적고 캡처하세요. ‘경로를 못 찾음’도 실패로 표시합니다.</div>
+
+  <footer>모이딧 가계부 탭 실기기 점검표 · 2026-08-28 · 체크·메모는 이 브라우저에 저장 · 결과는 [📋 결과 복사] 또는 [⬇ 내보내기]</footer>
+</div>
+
+<script>
+const KEY='moidit_ledger_tab_check_260828_v1';
+const OLD2='moidit_ledger_tab_check_260828_v0';
+const OLD='moidit_ledger_tab_check_260828';
+const FILE='모이딧_가계부탭_검수결과_260828.json';
+const SYNC_API='https://gumsoo.vercel.app/api/state';
+const SYNC_KEY='moidit-ledger-tab-260828';
+
+// ── 상태: {items:{id:{s:'pass'|'fail'|'', m:'메모', t:수정시각}}, g:{v:'종합메모', t:수정시각}}
+// t(수정시각)로 기기 간 병합 — 더 최근에 고친 쪽이 이긴다
+let state={v:3,items:{},g:{v:'',t:0}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)state=s;}catch(e){}
+if(!state.g)state.g={v:'',t:0};
+try{ // v2(동기화 이전) 이관
+  const o=JSON.parse(localStorage.getItem(OLD2)||'null');
+  if(o&&o.items){
+    for(const k in o.items){const v=o.items[k];
+      if((v.s||v.m)&&!state.items[k])state.items[k]={s:v.s||'',m:v.m||'',t:1};}
+    if(o.global&&!state.g.v)state.g={v:o.global,t:1};
+  }
+}catch(e){}
+try{ // v1(단순 체크) 이관
+  const o=JSON.parse(localStorage.getItem(OLD)||'{}');
+  for(const k in o){if(o[k]===true&&!state.items[k])state.items[k]={s:'pass',m:'',t:1};}
+}catch(e){}
+
+const items=[...document.querySelectorAll('.item[data-id^="L"]')];
+items.forEach(it=>{
+  const id=it.dataset.id;
+  const box=it.children[1]; // 본문 영역
+  const stb=document.createElement('div');stb.className='stb';
+  stb.innerHTML='<button class="bp">✅ 됨</button><button class="bf">❌ 안됨</button>';
+  it.insertBefore(stb,box);
+  const mw=document.createElement('div');mw.className='memo';
+  mw.innerHTML='<textarea placeholder="기기·직전 행동·실제 숫자·기대 숫자를 적어주세요"></textarea>';
+  box.appendChild(mw);
+  const ta=mw.querySelector('textarea');
+  const st=state.items[id]||(state.items[id]={s:'',m:'',t:0});
+  if(st.t===undefined)st.t=0;
+  ta.value=st.m||'';
+  const bp=stb.querySelector('.bp'),bf=stb.querySelector('.bf');
+  function render(){
+    it.classList.toggle('done',st.s==='pass');
+    it.classList.toggle('fail',st.s==='fail');
+    bp.classList.toggle('on',st.s==='pass');
+    bf.classList.toggle('on',st.s==='fail');
+    if(document.activeElement!==ta)ta.value=st.m||''; // 입력 중이면 건드리지 않음
+    mw.classList.toggle('show',st.s==='fail'||!!st.m);
+  }
+  bp.onclick=()=>{st.s=(st.s==='pass'?'':'pass');st.t=Date.now();render();save();};
+  bf.onclick=()=>{st.s=(st.s==='fail'?'':'fail');st.t=Date.now();render();save();if(st.s==='fail')ta.focus();};
+  ta.oninput=()=>{st.m=ta.value;st.t=Date.now();save();};
+  it._render=render;render();
+});
+const g=document.getElementById('gmemo');
+g.value=state.g.v||'';
+g.oninput=()=>{state.g={v:g.value,t:Date.now()};save();};
+
+function count(){
+  let p=0,f=0;
+  items.forEach(it=>{const s=(state.items[it.dataset.id]||{}).s;if(s==='pass')p++;else if(s==='fail')f++;});
+  document.getElementById('pcount').textContent='✅ '+p+' · ❌ '+f+' · 남음 '+(items.length-p-f);
+}
+function stat(s){document.getElementById('sstat').textContent=s;}
+
+// ── 결과 파일 자동저장 (클로드가 읽는 파일)
+let handle=null,timer=null;
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('ledgerChk260828',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('h');
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+async function hGet(){try{const db=await idb();return new Promise(res=>{
+  const q=db.transaction('h').objectStore('h').get('f');
+  q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}catch(e){return null;}}
+async function hSet(h){try{const db=await idb();db.transaction('h','readwrite').objectStore('h').put(h,'f');}catch(e){}}
+
+function payload(){
+  const out={updatedAt:new Date().toISOString(),global:state.g.v||'',items:{}};
+  items.forEach(it=>{
+    const id=it.dataset.id,st=state.items[id]||{};
+    out.items[id]={
+      title:it.querySelector('.t').textContent.replace(/\s+/g,' ').trim(),
+      status:st.s==='pass'?'됨':(st.s==='fail'?'안됨':'미확인'),
+      memo:st.m||''};
+  });
+  return JSON.stringify(out,null,2);
+}
+async function writeFile(){
+  if(!handle)return;
+  try{
+    const w=await handle.createWritable();await w.write(payload());await w.close();
+    stat('💾 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){stat('⚠️ 저장 실패 — 다시 연결하세요');handle=null;btnRender();}
+}
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(state));
+  count();
+  if(handle){clearTimeout(timer);timer=setTimeout(writeFile,600);}
+  schedulePush(800);
+}
+
+const cbtn=document.getElementById('connect');
+if(!window.showSaveFilePicker)cbtn.style.display='none'; // 폰 등 미지원 → 복사/내보내기 사용
+function btnRender(){cbtn.textContent=handle?'💾 저장 위치 변경':'💾 결과 파일 연결';}
+cbtn.onclick=async()=>{
+  try{
+    handle=await showSaveFilePicker({suggestedName:FILE,
+      types:[{description:'검수 결과',accept:{'application/json':['.json']}}]});
+    hSet(handle);btnRender();writeFile();
+  }catch(e){}
+};
+
+// ── 결과 복사 (폰에서 주로 사용): 요약 텍스트 → 클로드 채팅에 붙여넣기
+function summary(){
+  const P=[],F=[],U=[];
+  items.forEach(it=>{
+    const id=it.dataset.id,st=state.items[id]||{};
+    const title=it.querySelector('.t').textContent.replace(/\s+/g,' ').trim();
+    if(st.s==='pass')P.push(id+(st.m?'('+st.m+')':''));
+    else if(st.s==='fail')F.push('- ['+id+'] '+title+(st.m?' — '+st.m:''));
+    else U.push(id);
+  });
+  let s='[가계부 탭 실기기 검수 결과 2026-08-28] '+new Date().toLocaleString('ko-KR')+'\n';
+  s+='✅ 됨('+P.length+'): '+(P.join(', ')||'-')+'\n';
+  s+='❌ 안됨('+F.length+'):'+(F.length?'\n'+F.join('\n'):' -')+'\n';
+  s+='⬜ 미확인('+U.length+'): '+(U.join(', ')||'-')+'\n';
+  if(state.g.v)s+='💬 종합 메모: '+state.g.v+'\n';
+  return s;
+}
+document.getElementById('copy').onclick=async()=>{
+  const txt=summary();
+  try{await navigator.clipboard.writeText(txt);stat('📋 복사됨 — AI 채팅에 붙여넣으세요');}
+  catch(e){ // 클립보드 막힌 환경 → 선택 가능한 창으로
+    const w=window.open('','_blank');
+    if(w){w.document.write('<pre style="white-space:pre-wrap;font-family:monospace;padding:16px;">'
+      +txt.replace(/</g,'&lt;')+'</pre>');w.document.title='검수 결과 — 길게 눌러 복사';}
+  }
+};
+function download(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([payload()],{type:'application/json'}));
+  a.download=FILE;a.click();
+  stat('⬇ 내려받음 — AI에게 "결과 읽어줘"라고 하세요');
+}
+document.getElementById('dl').onclick=download;
+document.getElementById('reset').onclick=()=>{
+  const filled=items.filter(it=>{const s=state.items[it.dataset.id]||{};return s.s||s.m;}).length;
+  if(filled&&!confirm('⚠️ 지금까지 기록한 '+filled+'건(체크·메모)이 폰·PC 모두에서 지워집니다.\n\n'
+    +'정말 지울까요? (실수로 지워도 [↩ 되돌리기]로 되살릴 수 있습니다)'))return;
+  if(!filled&&!confirm('체크와 메모를 모두 지울까요?'))return;
+  localStorage.removeItem(OLD);localStorage.removeItem(OLD2);
+  // 버튼 클로저가 잡고 있는 기존 객체를 비운다(교체하면 연결이 끊김)
+  // t를 지금으로 찍어야 초기화가 다른 기기에도 전파된다
+  const now=Date.now();
+  items.forEach(it=>{
+    const st=state.items[it.dataset.id];st.s='';st.m='';st.t=now;
+    it.querySelector('.memo textarea').value='';
+    it._render();
+  });
+  state.g={v:'',t:now};g.value='';
+  save();
+};
+
+// ── 폰↔PC 실시간 동기화 — gumsoo.vercel.app 저장소에 4초마다 당겨오고, 변경 0.8초 뒤 밀어올림
+const HDR={'x-chk-key':SYNC_KEY};
+let pushing=false,pushTimer=null;
+function syncStat(s){const el=document.getElementById('sync');if(el)el.textContent=s;}
+function wire(){return {v:3,items:state.items,g:state.g};}
+function mergeRemote(rs){ // 항목별로 더 최근 수정(t)이 이긴다
+  let changed=false,pushNeeded=false;
+  if(!rs||typeof rs!=='object')return{changed,pushNeeded:true};
+  const ri=rs.items||{};
+  // 이 화면에 없는 항목(나중 버전에서 추가된 것)은 손대지 않고 그대로 보존해
+  // 되돌려 보낸다. 안 그러면 옛 화면이 켜져 있을 때 새 항목의 기록이 지워진다.
+  for(const id in ri){ if(!state.items[id]) state.items[id]=ri[id]; }
+  items.forEach(it=>{
+    const id=it.dataset.id,L=state.items[id],R=ri[id];
+    const lt=L.t||0,rt=(R&&R.t)||0;
+    if(rt>lt){
+      L.s=(R.s==='pass'||R.s==='fail')?R.s:'';
+      L.m=typeof R.m==='string'?R.m:'';
+      L.t=rt;it._render();changed=true;
+    }else if(lt>rt)pushNeeded=true;
+  });
+  const RG=rs.g||{v:'',t:0};
+  if((RG.t||0)>(state.g.t||0)){
+    state.g={v:typeof RG.v==='string'?RG.v:'',t:RG.t||0};
+    if(document.activeElement!==g)g.value=state.g.v;
+    changed=true;
+  }else if((state.g.t||0)>(RG.t||0))pushNeeded=true;
+  return{changed,pushNeeded};
+}
+async function pull(){
+  if(pushing)return;
+  try{
+    const r=await fetch(SYNC_API,{headers:HDR,cache:'no-store'});
+    if(!r.ok)throw 0;
+    const{changed,pushNeeded}=mergeRemote(await r.json());
+    if(changed){
+      localStorage.setItem(KEY,JSON.stringify(state));count();
+      if(handle){clearTimeout(timer);timer=setTimeout(writeFile,600);}
+    }
+    if(pushNeeded)schedulePush(300);
+    syncFails=0;
+    syncStat('🔄 폰↔PC 동기화 중');
+  }catch(e){syncFails++;syncStat('📴 이 기기에만 저장 중');}
+}
+async function push(){
+  pushing=true;
+  try{
+    const r=await fetch(SYNC_API,{headers:HDR,cache:'no-store'});
+    if(r.ok)mergeRemote(await r.json()); // 밀기 전에 최신을 합쳐 남의 체크를 덮지 않는다
+    const w=await fetch(SYNC_API,{method:'PUT',
+      headers:{...HDR,'content-type':'application/json'},body:JSON.stringify(wire())});
+    if(!w.ok)throw 0;
+    syncStat('🔄 동기화됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){syncStat('📴 오프라인 — 이 기기에만 저장');}
+  finally{pushing=false;}
+}
+function schedulePush(ms){clearTimeout(pushTimer);pushTimer=setTimeout(push,ms||800);}
+
+// ── 되돌리기 — 서버가 저장 직전마다 남긴 백업에서 복구
+const hbox=document.getElementById('histbox'),hlist=document.getElementById('histlist');
+function stampLabel(k){ // 20260804-0612(UTC) → 현지 시각 표기
+  const m=/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(k||'');
+  if(!m)return k;
+  const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));
+  return d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+document.getElementById('undo').onclick=async()=>{
+  if(hbox.style.display==='block'){hbox.style.display='none';return;}
+  hbox.style.display='block';hlist.textContent='불러오는 중…';
+  try{
+    const r=await fetch(SYNC_API+'?hist=1',{headers:HDR,cache:'no-store'});
+    const j=await r.json();
+    const rows=(j&&j.items)||[];
+    if(!rows.length){hlist.textContent='아직 백업이 없습니다. (체크를 하면 그때부터 쌓입니다)';return;}
+    hlist.innerHTML='';
+    rows.slice(0,8).forEach(row=>{
+      const line=document.createElement('div');
+      line.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #F1F5F9;';
+      const cnt=(row.filled===null||row.filled===undefined)?'':' · 기록 '+row.filled+'건';
+      line.innerHTML='<span style="flex:1">'+stampLabel(row.key)+cnt+'</span>';
+      const b=document.createElement('button');
+      b.textContent='이 시점으로';
+      b.style.cssText='border:1px solid #BFDBFE;background:#EFF6FF;color:var(--blue);border-radius:7px;'+
+        'padding:4px 10px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;';
+      b.onclick=()=>restore(row.key,stampLabel(row.key)+cnt);
+      line.appendChild(b);hlist.appendChild(line);
+    });
+  }catch(e){hlist.textContent='백업을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';}
+};
+async function restore(key,label){
+  if(!confirm(label+' 상태로 되돌릴까요?\n지금 내용은 백업에 남아 다시 되돌릴 수 있습니다.'))return;
+  try{
+    const r=await fetch(SYNC_API+'?at='+encodeURIComponent(key),{headers:HDR,cache:'no-store'});
+    if(!r.ok)throw 0;
+    const snap=await r.json();
+    const si=(snap&&snap.items)||{},now=Date.now();
+    items.forEach(it=>{ // 복원값에 지금 시각을 찍어 다른 기기에도 전파되게 한다
+      const id=it.dataset.id,L=state.items[id],S=si[id];
+      L.s=(S&&(S.s==='pass'||S.s==='fail'))?S.s:'';
+      L.m=(S&&typeof S.m==='string')?S.m:'';
+      L.t=now;it._render();
+    });
+    const sg=snap&&snap.g;
+    state.g={v:(sg&&typeof sg.v==='string')?sg.v:'',t:now};
+    g.value=state.g.v;
+    save();hbox.style.display='none';
+    syncStat('↩ 되돌렸습니다');
+  }catch(e){alert('되돌리기에 실패했습니다. 잠시 후 다시 시도해 주세요.');}
+}
+// 동기화 주기 — 저장소 무료 한도가 작아 짧게 돌리면 한도가 소진돼 저장소가 멈춘다.
+// 화면을 보고 있을 때만 20초 간격, 연속 실패하면 멈추고 이 기기 저장으로만 동작한다.
+let syncFails=0,pullTimer=null;
+function scheduleNextPull(){
+  clearTimeout(pullTimer);
+  if(syncFails>=4){syncStat('📴 이 기기에만 저장 중 — [📋 결과 복사]로 전달하세요');return;}
+  pullTimer=setTimeout(()=>{pull().finally(scheduleNextPull);},document.hidden?90000:20000);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  syncFails=0;                       // 화면에 돌아오면 한 번 더 시도해 본다
+  pull().finally(scheduleNextPull);
+});
+pull().finally(scheduleNextPull);
+
+// 이전에 연결해 둔 저장 파일 복원
+(async()=>{
+  const h=await hGet();
+  if(h){
+    let q='prompt';
+    try{q=await h.queryPermission({mode:'readwrite'});}catch(e){}
+    if(q==='granted'){handle=h;btnRender();stat('💾 자동저장 연결됨');}
+    else{
+      const rb=document.getElementById('reconnect');
+      rb.style.display='inline-block';
+      rb.onclick=async()=>{
+        try{
+          if(await h.requestPermission({mode:'readwrite'})==='granted'){
+            handle=h;btnRender();rb.style.display='none';
+            stat('💾 자동저장 재연결됨');writeFile();
+          }
+        }catch(e){}
+      };
+    }
+  }
+  count();
+})();
+</script>
+</body>
+</html>
